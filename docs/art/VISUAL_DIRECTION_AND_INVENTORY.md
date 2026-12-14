@@ -6,6 +6,8 @@ Approved visual direction for the nine-realm prototype. The current production p
 
 The three First Nest characters have an isolated Godot showcase and editable cue libraries. The [character handoff](FIRST_NEST_CHARACTER_HANDOFF.md) records rig anchors, playback cues, integration boundaries and the rendered review material. The [character asset manifest](CHARACTER_ASSET_MANIFEST.md) tracks the new painted parts, source sheets, prompts and hashes.
 
+The complete first-pack list for levels 1–3, including present reuse candidates and missing art, is in the [Pack 1 asset inventory](PACK_1_ASSET_INVENTORY.md). Its Level 2 and Level 3 entries are planning only; current asset production remains scoped to The First Nest pilot.
+
 ## What the existing art can carry
 
 **Retain.** The [painted cast and source sheets](https://github.com/simplyarsham/zal-simorgh-godot-demo/blob/034252b/alborz/README.md) already share warm contours, detailed feathers and botanical patterns. Keep the two infant poses, three Sam poses, Simorgh’s crest and tail, Zal’s hair and scarf, and the segmented rigs where they pass inspection. Confirm usage rights before release.

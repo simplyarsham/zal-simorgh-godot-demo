@@ -65,5 +65,6 @@ The [homecoming scene](../NARRATIVE_FA.md#L1710-L1722) returns to the opening ne
 - [Visual direction and asset inventory](VISUAL_DIRECTION_AND_INVENTORY.md)
 - [Godot art specifications and production safeguards](GODOT_ART_SPECIFICATIONS.md)
 - [Three-day art schedule and acceptance checks](JAM_SCHEDULE_AND_QA.md)
+- [Pack 1 asset inventory: Nest and Mountain Growth](PACK_1_ASSET_INVENTORY.md)
 - [First Nest character handoff](FIRST_NEST_CHARACTER_HANDOFF.md)
 - [Character asset manifest and provenance](CHARACTER_ASSET_MANIFEST.md)

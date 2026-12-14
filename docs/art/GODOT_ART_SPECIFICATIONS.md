@@ -70,13 +70,13 @@ The [project](https://github.com/simplyarsham/zal-simorgh-godot-demo/blob/034252
 
 **Engine checks.** Import a clean copy with the matching Godot version. Load both rigs and the pilot, inspect errors and warnings, compare approved poses on dark and light backgrounds and capture the playable path. Preserve the team’s baseline route and recovery tests for the five-passage reference. Require separate coverage for the new route. Revert only the affected art set to the last accepted manifest on failure.
 
-## Shared documentation after approval
+## Shared documentation
 
-Use the [game design](../GAME_DESIGN.md), [Persian script](../NARRATIVE_FA.md) and [technical architecture](../TECHNICAL_ARCHITECTURE.md) as references. Record approvals and conflicts in shared repository notes so the Game Director can review changes independently. The following files are proposed, with no repository edits during planning.
+Use the [game design](../GAME_DESIGN.md), [Persian script](../NARRATIVE_FA.md), [technical architecture](../TECHNICAL_ARCHITECTURE.md), and current [Pack 1 asset inventory](PACK_1_ASSET_INVENTORY.md) as references. Keep approvals and unresolved design choices in shared repository notes so the Game Director can review changes independently. The additional documents below are optional follow-ups, not prerequisites for the current First Nest pilot.
 
 - `docs/ART_BIBLE.md` covers the visual promise, historical boundaries, palette, materials, texture, lighting, composition, UI, effects, reference frames and review criteria.
 
-- `docs/ASSET_INVENTORY.md` tracks IDs, counts, priorities, reuse, dependencies, owner, revision and acceptance evidence.
+- A later whole-game `docs/ASSET_INVENTORY.md` could track IDs, counts, priorities, reuse, dependencies, owner, revision and acceptance evidence across all three packs.
 
 - `docs/CHARACTER_DESIGN.md` holds scale, turnarounds, expression sheets, silhouette rules, separated parts and portrait continuity.
 
