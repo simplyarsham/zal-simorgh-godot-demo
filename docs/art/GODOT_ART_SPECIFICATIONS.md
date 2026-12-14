@@ -28,7 +28,7 @@ The [project](https://github.com/simplyarsham/zal-simorgh-godot-demo/blob/034252
 
 **Movement coverage.** For the Nest, prioritize idle breath, walk and run contacts, jump takeoff, rise, apex, fall, grounded recovery, reaching, dialogue and a curious glance. Let hair and scarf follow the body. Keep anticipation within the current input timing. Show later confidence through a steadier gaze and landing.
 
-**Later states.** Use a clear wall contact, compressed wall launch, a second jump accent, extended glide silhouette, directional dash, and distinct defend, dodge, recoil and recovery poses wherever supported. Review existing attacks against approved mechanics before retaining them. Avoid showing possession of the farewell feather early. Preserve enemy rest, warning, motion and recovery intervals.
+**First Nest practice.** Use a clear wall contact, compressed wall launch, a second jump accent, extended glide silhouette, directional dash, and distinct defend, dodge, recoil and recovery poses during the branch hunt. Review existing attacks against approved mechanics before retaining them. Avoid showing possession of the farewell feather early. Preserve enemy rest, warning, motion and recovery intervals.
 
 **Birds.** Keep Simorgh’s idle and greeting. For takeoff, lower the body, unfold the wing and lift the feet. For landing, spread the feathers and settle the weight. Use a separate open-wing painting if rotating the folded wing breaks anatomy. Keep wingbeats legible behind the child.
 

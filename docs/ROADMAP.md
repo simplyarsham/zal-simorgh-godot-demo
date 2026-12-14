@@ -30,6 +30,7 @@ Treat these as three shared packs, not hard limits on small variations. Any prop
 - Confirm Godot 4.8, acquire matching Windows export templates and verify a standalone Windows launch.
 - Record baseline route and recovery test results without changing the existing source.
 - Establish shared project conventions for three packs and level data.
+- Play through [the full Nest tutorial](LEVEL_DESIGN.md#1-first-nest) before extending the route. Check every action, safe recovery and the lantern save. Reuse these controls throughout levels 2–9.
 - Build the nest, forest and cliff route using the first pack. Complete the first connected transition and one checkpoint resume.
 - Keep an unchanged working build and capture for rollback.
 

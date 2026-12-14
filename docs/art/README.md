@@ -20,7 +20,7 @@ The current character scenes and game-scale composition are art assets for revie
 
 **Production approach.** Use painted cutouts with targeted expression and wing swaps. Keep dynamic effects separate. Store references, prompts and rights alongside approved sources. Stage candidates outside the runtime project and compare pivots, imports, hashes and poses before promotion. The technical guide includes the six proposed repository documents.
 
-- **First pilot.** In [Simorgh’s Nest](../LEVEL_DESIGN.md#L19-L31), prepare concept references separately from playable art. Include Zal, Simorgh, Sepidak, the turtle, the mountain and waterfall layers, modular nest and cliff surfaces, vegetation, a branch pickup, a nest repair, Persian dialogue, movement and environmental effects.
+- **First pilot.** In [Simorgh’s Nest](../LEVEL_DESIGN.md#1-first-nest), prepare concept references separately from playable art. Include Zal, Simorgh, Sepidak, the turtle, the mountain and waterfall layers, modular nest and cliff surfaces, vegetation, a branch pickup, a nest repair, Persian dialogue, movement and environmental effects.
 
 - **One illustrated Sistan closing scene.** After the mountain descent, show the beginning of Zal’s life with Sam in a single still. This adds no playable area. Keep the closing illustration outside the Nest pilot.
 
@@ -38,7 +38,7 @@ The [team roadmap](../ROADMAP.md#L7-L15) targets nine playable sections, a 30-mi
 | Day 2, if cleared | Apply the accepted kit to eight more realms and the ending. | Show a nine-frame contact sheet, the Sistan still and a full run with checkpoint recovery. Flag any missing section. |
 | Day 3 | Freeze art and address release blockers. | Verify the unpacked Windows build, player feedback, performance, attribution and credits. |
 
-**Proposed pilot test.** Sepidak demonstrates a jump. Zal finds three copies of one branch and repairs the small nest. Show a clear change from damaged to repaired. Use the optional turtle as the creature and save Simorgh’s special feather for the farewell. Reuse painted rigs, modular ledges, sky layers and Vazirmatn where they pass review.
+**Proposed pilot test.** Follow the [full tutorial sequence](../LEVEL_DESIGN.md#1-first-nest) from Sepidak’s first hop through the glide, water, light, defense, wind and dash cues. Zal finds three copies of one branch and repairs the small nest. Show a clear change from damaged to repaired. Use the optional turtle as the creature and save Simorgh’s special feather for the farewell. Reuse painted rigs, modular ledges, sky layers and Vazirmatn where they pass review.
 
 **Acceptance.** A newcomer can identify the landing, find all three branches, see the repair and recognize the lantern without coaching. At 1080p, check Persian shaping, readable warnings, character separation and motion on integrated graphics where available. Target 60 FPS over three runs. Report actual frame times, hitches and hardware.
 

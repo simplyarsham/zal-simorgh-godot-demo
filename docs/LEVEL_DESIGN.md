@@ -54,15 +54,26 @@ These are three asset and design packs, not nine sets of unique art. Reuse Zal, 
 
 ## 1. First Nest
 
-**Pack 1.** Start with two brief illustrated moments for Sam’s decision and Simorgh’s rescue, followed by a short growth montage. Young Zal wakes in the warm nest. A chick demonstrates walking and a short hop. Teach movement and variable jump height. A low branch catches a missed jump. A high perch offers one optional view.
+**Pack 1.** A gust scatters three branches from Sepidak’s nest. Sepidak can fly after them but cannot weave them back in. Zal can. Keep the damaged nest visible from the upper path so the player always knows where to return.
 
-Use the nest rebuilding puzzle only if it can be solved with three nearby branches in a few interactions. Keep Zal’s question about why he cannot fly and Simorgh’s answer short. The point is that Zal is human and has ways of moving that the birds do not.
+| Time | What happens | What the player tries |
+| --- | --- | --- |
+| 0:00–0:40 | Sam leaves the baby, Simorgh rescues him and seasons pass. Young Zal wakes to the gust. | Let players advance or skip the illustrated opening. |
+| 0:40–1:10 | Sepidak calls, runs ahead and hops over a root. The first branch rests on a higher lip. | Approach and talk, follow at a run, tap jump over the root, hold for the higher ledge and interact to take the branch. |
+| 1:10–1:50 | The second branch catches in a fork. Sepidak beats his wings twice, then peeks down from the bark. | Jump again in the air to reach the trunk. Press toward the bark to slide, then jump away onto the fork. Collect the branch. A woven shelf catches a miss. |
+| 1:50–2:30 | The last branch floats downstream. Across the pool, drops tap a folded leaf. A pattern ripples with each sound. | Hold jump on descent to glide down. Tilt a strip of bark to divert the trickle and ride a floating log across. Follow the ripple or tap to unfold the leaf. Sunlight reveals the branch on a ledge. |
+| 2:30–3:00 | Sepidak ruffles up before a playful flap. Loose leaves show where the air will go. The branch settles across a narrow gap. | Guard against the puff, dodge behind a root or wait for shelter. Turn the leaf to aim the breeze, drift with it, land and dash toward the branch. Take it. The lower path loops back. |
+| 3:00–3:30 | Sepidak tries to fit a twig with his beak. Zal kneels beside him. | Interact once to weave all three into place. The nest holds. Choose a reply when Simorgh asks how they managed it together. Walk to the lantern overlooking the forest. |
 
-**Exit.** Zal looks down at the forest and chooses to explore. Set a checkpoint before the first drop. One optional turtle encounter can replace other hidden characters in this level.
+**Teaching cues.** Let Sepidak show the destination first. After hesitation, show one short Persian prompt with the current binding. Clear it on success. After repeated misses, offer a closer landing or a repeat demonstration. A gust only rustles Zal’s hair. Keep collected branches through retries and let players practice again without repeating dialogue.
+
+**Optional discovery.** A turtle beside the pool points out the newly lit pattern. Offer one illustrated entry and show how to open and close the book, pause, skip or replay a conversation. Keep these controls available even if the player passes the turtle.
+
+**Exit.** The lantern lights and shows where Continue will resume. Save the repair and conversation before the descent. Let Zal choose to follow Sepidak toward the forest without a move checklist or a forced restart. Reserve Simorgh’s feather for the farewell.
 
 ## 2. Many-Voiced Forest
 
-**Pack 1.** Teach double jump over a safe basin. Follow bird calls or visible ripples to the next trail. Use one invented Thorn Roller with a clear warning pose. The player can wait, climb around it or use a forgiving defensive move. A simple water path opens flowers and demonstrates cause and effect.
+**Pack 1.** Practice the double jump over a safe basin. Follow bird calls or visible ripples to the next trail. Use one invented Thorn Roller with a clear warning pose. The player can wait, climb around it or use a forgiving defensive move. A simple water path opens flowers and demonstrates cause and effect.
 
 Meet Noushin as the single major social moment. She notices Zal’s hair with curiosity and treats it naturally. Keep the Hyrkanian forest entry optional and brief, with reviewed sourcing. Do not include every hidden character and dialogue tree from the full blueprint.
 
@@ -70,7 +81,7 @@ Meet Noushin as the single major social moment. She notices Zal’s hair with cu
 
 ## 3. Alborz Cliffs
 
-**Pack 1.** Teach wall jump over a broad recovery floor. Use one timing obstacle, the invented Stone Clinger, with a visible preparation movement. A goat passage puzzle opens a safe route by moving obstacles. Use either the shepherd or the injured eagle as one short optional encounter.
+**Pack 1.** Chain wall slides and jumps over a broad recovery floor. Use one timing obstacle, the invented Stone Clinger, with a visible preparation movement. A goat passage puzzle opens a safe route by moving obstacles. Use either the shepherd or the injured eagle as one short optional encounter.
 
 Teach persistence and problem solving through movement rather than an additional cutscene. The optional Alborz entry distinguishes the epic setting from documented geography.
 
@@ -78,7 +89,7 @@ Teach persistence and problem solving through movement rather than an additional
 
 ## 4. Running Waters
 
-**Pack 2.** Introduce environmental flow with one floating object. Aban explains the water channels through the task. Balance a small number of gates so a garden, wheel and platform each receive water. Show the result immediately. Reset safely and offer an optional hint after repeated attempts.
+**Pack 2.** Repeat the Nest’s log ride on a larger floating log. Aban explains the water channels through the task. Balance a small number of gates so a garden, wheel and platform each receive water. Show the result immediately. Reset safely and offer an optional hint after repeated attempts.
 
 Include the short moment where passersby react to Zal’s white hair. Let him feel hurt. Aban validates his feelings and reminds him he does not have to change.
 
@@ -86,7 +97,7 @@ Include the short moment where passersby react to Zal’s white hair. Let him fe
 
 ## 5. Echo Cave
 
-**Pack 2.** Shelter from a storm. Teach one lamp interaction and one light puzzle. Then use three tone stones with visual equivalents so the player can solve the sequence with sound muted. The Echo Demon repeats others’ judgments about Zal.
+**Pack 2.** Shelter from a storm. Use the Nest’s light pattern to guide the first lamp placement. Then use three tone stones with visual equivalents so the player can solve the sequence with sound muted. The Echo Demon repeats others’ judgments about Zal.
 
 Do not turn this into a combat encounter. Find and light the echo sources. Zal may say that the words hurt, then recognize that the Demon only repeats what it heard. Simorgh listens and reassures him. This is the prototype’s main emotional turning point, so preserve time here by removing secondary cave challenges.
 
@@ -102,7 +113,7 @@ The unnamed storyteller can provide one optional short book entry about Ferdowsi
 
 ## 7. Wild Wind Pass
 
-**Pack 3.** Teach wind direction with leaves and cloth. Teach dash over a safe ledge, then combine the two. Wind changes horizontal distance in a predictable direction. Use an invented pass hawk as a visual obstacle only if it can be avoided without new combat rules. A small windmill puzzle directs the airflow.
+**Pack 3.** Read the familiar leaves and cloth, then combine gliding and dashing across longer gaps. Wind changes horizontal distance in a predictable direction. Use an invented pass hawk as a visual obstacle only if it can be avoided without new combat rules. A small windmill puzzle directs the airflow.
 
 Simorgh tells Zal that Sam is coming and regrets abandoning him. Zal is not required to decide immediately whether to meet his father. Keep the conversation short, skippable and replayable.
 
@@ -132,6 +143,7 @@ For the prototype, select the single most relevant cultural discovery per level.
 
 ## Validation
 
+- Watch a newcomer repair the nest without coaching. Record which moves they attempt, which cues they miss and whether they can reuse each move later. If the Nest exceeds 3:30, shorten travel and dialogue first. Check that waiting works in place of defense and that Continue restores the repair.
 - Time at least five first playthroughs with players unfamiliar with the game. Record total time, pauses, deaths, retries, hints and optional detours.
 - Target 20–25 minutes for the main route and no more than 30 minutes for the planned prototype session, including a small selection of optional content. Treat these numbers as design targets to validate.
 - If the story exceeds the target, remove repeated platforming, repeated dialogue and optional encounters first. Preserve the nine levels and the emotional beats.

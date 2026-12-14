@@ -40,12 +40,12 @@ The full Persian dialogue, scenes, cast and educational notes are preserved in [
 
 - Move and explore at a readable pace.
 - Jump with variable height. Learn double and wall jumps through safe demonstrations and recoverable practice.
-- Glide and dash where the design teaches them. Wind can extend horizontal reach, with visible and predictable direction.
+- Glide and dash from the First Nest onward. Wind can extend horizontal reach, with visible and predictable direction.
 - Observe animal and enemy patterns. Wait, take another path or use a forgiving defensive move.
 - Interact with objects, characters, water, light, wind and cultural discoveries.
 - Read optional entries, replay important conversations and continue from the last checkpoint after reopening.
 
-Introduce one movement idea at a time. Show it safely, let the player experiment, offer a simple challenge, add a variation, then combine familiar skills. Do not put an unfamiliar move on a mandatory blind jump.
+Teach every prototype action during [Sepidak’s nest repair](LEVEL_DESIGN.md#1-first-nest). Give the player one reason to try each action before combining moves. Keep all abilities available from the start. Levels 2–9 vary the terrain, timing and story consequences using the same controls. Where the full Persian story introduces a skill later, use that scene to show Zal growing more confident.
 
 ## Combat and danger
 
