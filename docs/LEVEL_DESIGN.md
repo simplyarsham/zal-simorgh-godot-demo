@@ -2,6 +2,26 @@
 
 > This route follows the creator’s full Persian narrative and creative brief in [NARRATIVE_FA.md](NARRATIVE_FA.md). The design principles and audience are in [GAME_DESIGN.md](GAME_DESIGN.md). Checkpoints, scene responsibilities and recovery are in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md).
 
+## Prototype pacing
+
+Budget **25 minutes** from the opening image through the Sistan still, including required Persian dialogue, transitions and normal traversal. Reserve **5 minutes** for learning, retries and brief discoveries within the 30-minute ceiling. These are planning estimates. The table sets the prototype priorities for the detailed realm ideas below.
+
+| Level | Shared pack | Target | Main action and essential story beat |
+| --- | --- | ---: | --- |
+| 1. The First Nest | A | 3:30 | Open with the rescue and passing seasons in about 40 seconds. Repair Sepidak’s nest with three nearby branches. Zal discovers what his hands can do. |
+| 2. Juniper Forest | A | 2:00 | Double jump through the canopy to Noushin. She welcomes Zal and shares her drawing. |
+| 3. Alborz Cliffs | A | 2:30 | Use wall jumps to open a path for the goats. The shepherd accepts Zal as he is. |
+| 4. Running Waters | B | 2:30 | Follow the floating log to one water gate. Help Aban share the flow. |
+| 5. Cave of Echoes | B | 2:30 | Light three patterned stones in one chamber. Zal recognizes the source of the hurtful voices. |
+| 6. Garden of Miniatures | B | 2:30 | Restore color around a single pool. Let the painter’s choice to keep Zal’s hair white carry the scene. |
+| 7. Wild Wind Pass | C | 2:30 | Read the cloth and redirect a gust for a dash across the pass. Simorgh tells Zal that Sam is coming. |
+| 8. Dragon’s Passage | C | 3:00 | Read the dragon’s breath, reach shelter and reuse the water gate to cool the path. |
+| 9. Dawn Peak and return | C + A reuse | 4:00 | Allow about one minute for the last climb. Return directly to the Nest for Zal’s choice, Sam’s arrival, the farewell feather, descent and one illustrated Sistan scene. |
+
+Keep required conversations to a few short Persian lines at the point of action. Give the reunion room for pauses and Zal’s uncertainty. Put extra lore in optional interactions along the route. Reuse the opening Nest for the return with changed light and staging.
+
+Time a new player reading at their own pace from the first image to the closing still. Record each exit time and count retries. If the run exceeds 30 minutes, shorten repeated crossings, secondary puzzles and repeated exposition first. Keep all nine exits, the portrait and the farewell.
+
 ## Route principles
 
 The nine realms make one journey through mythic Alborz. A player can explore a branch and turn back before a clearly signaled exit. Branches join the main route before departure. The last realm returns to Simorgh’s Nest, so the mountain feels connected.

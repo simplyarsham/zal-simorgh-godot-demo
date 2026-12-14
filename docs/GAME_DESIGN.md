@@ -2,6 +2,10 @@
 
 > The creative reference is the creator’s Persian [full narrative and design document](NARRATIVE_FA.md). This document summarizes the decisions and gives the production team a shared design frame. Detailed section plans are in [LEVEL_DESIGN.md](LEVEL_DESIGN.md), implementation choices in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), and priorities in [ROADMAP.md](ROADMAP.md).
 
+## Jam prototype
+
+The prototype has **nine playable levels**, a **30-minute maximum** for a typical first playthrough including story and ending, and **at most three shared art and design packs**. Use the [level budgets](LEVEL_DESIGN.md#prototype-pacing) when selecting scenes from the full Persian narrative. The opening, return and Sistan illustration fit inside the nine levels. The time limit guides editing and playtesting. Players control reading speed.
+
 ## Purpose
 
 Create a story driven 2D platform adventure for children roughly 8 to 12, with a world that older players can enjoy. Players control Zal from infancy through his life in the Alborz mountains, discover the Shahnameh and Iranian culture through play, and reach a meeting with the father who abandoned him.

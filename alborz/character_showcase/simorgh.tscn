@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://simorgh.tscn" id="base"]
+[ext_resource type="Script" path="res://character_showcase/performance.gd" id="cue"]
+[ext_resource type="AnimationLibrary" path="res://character_showcase/simorgh_cues.tres" id="clips"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/simorgh_wing_open.png" id="wing"]
+
+[node name="Simorgh" instance=ExtResource("base")]
+script = ExtResource("cue")
+performance_library = ExtResource("clips")
+head_path = NodePath("body/neck/head/Paint")
+eye_center = Vector2(0.321, 0.317)
+eye_radius = Vector2(0.078, 0.041)
+lid_color = Color(0.46, 0.50, 0.45, 1)
+wing_joints = Array[NodePath]([NodePath("body/far_wing/Paint"), NodePath("body/near_wing/Paint")])
+open_wing_texture = ExtResource("wing")
+open_wing_offset = Vector2(-45, -64)
+open_wing_scale = Vector2(0.66, 0.62)
+keep_wing_coverts = true
+initial_cue = &"breathing"

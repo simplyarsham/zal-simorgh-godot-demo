@@ -1,6 +1,10 @@
 # Visual direction and asset priorities
 
-Planning proposal for the nine realms. The first production decision covers the Nest alone. All later entries describe expected needs and reuse opportunities. The plan does not authorize asset generation.
+Approved visual direction for the nine-realm prototype. The current production package covers the First Nest character foundation and reusable character systems. Later realm entries describe planned needs and reuse opportunities; they are not assets already produced. Keep implementation in The First Nest until its complete visual pilot is reviewed.
+
+## Phase 1B delivered for review
+
+The three First Nest characters have an isolated Godot showcase and editable cue libraries. The [character handoff](FIRST_NEST_CHARACTER_HANDOFF.md) records rig anchors, playback cues, integration boundaries and the rendered review material. The [character asset manifest](CHARACTER_ASSET_MANIFEST.md) tracks the new painted parts, source sheets, prompts and hashes.
 
 ## What the existing art can carry
 
@@ -34,7 +38,13 @@ Use one family of pigments across three emotional phases. Carry a recognizable m
 
 **Reusable across the route.** Prioritize solid and one-way surfaces, cliff ends, climbing edges, foreground masks, checkpoint states, interaction and optional discovery symbols, book frames, effect templates and shared animation poses. Keep distant decoration, alternate flowers, extra costume patterns and elaborate transitions optional.
 
-**Realm-specific assets.** The following list follows the [nine-section plan](../LEVEL_DESIGN.md). A shared kit carries the route. Each section adds a distinct material, landmark and visible action. Optional discoveries remain separate from mandatory progress.
+**Three packs maximum.** Build from the Nest foundation and reuse it across the [nine short levels](../LEVEL_DESIGN.md#prototype-pacing). The assignments below are proposed. Use fewer packs if existing pieces work. Count shared rigs, UI, effects and platform geometry within A. Reuse those files directly throughout B and C. Treat the detailed ideas below as choices within each pack. Prioritize one recognizable landmark and one action per level.
+
+| Pack | Levels | Pieces to reuse |
+| --- | --- | --- |
+| A · Nest and Alborz | 1–3, return in 9 | Fit the same branches, cliffs and mountain layers into a nest bowl, vertical canopy and exposed climb. Reuse the cast and the assembled Nest at the reunion. |
+| B · Water and reflection | 4–6 | Reuse A’s rock shelves with channels, pools, patterned stones and reflected light. Turn the river into an enclosed cave and then a painted courtyard through framing and color. |
+| C · High passes | 7–9 | Reuse A’s ridges and B’s gate with cloth, gusts, steam and dawn lighting. Frame the dragon from shelter. Include the Sistan still here. |
 
 ### Belonging and exploration
 

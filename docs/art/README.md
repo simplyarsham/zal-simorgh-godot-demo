@@ -2,6 +2,12 @@
 
 Give *Child of Alborz* an original, hand-painted Persian fantasy identity that children can read in motion. Zal remains playable, with white hair throughout the story of self-acceptance.
 
+## Production status
+
+Phase 1A's visual direction and concept references are approved. Phase 1B has produced the First Nest character foundation, editable animation cues, and the review gallery. See the [character handoff](FIRST_NEST_CHARACTER_HANDOFF.md), [asset manifest](CHARACTER_ASSET_MANIFEST.md), and [animation gallery](../../studio/review/animations/index.html).
+
+The current character scenes and game-scale composition are art assets for review; they are not core level designs or a finished playable level. The modular Nest environment kit, interactive objects, full UI/effects set, and assembled in-engine visual pilot remain to be produced. Keep implementation within The First Nest and reusable foundations until the visual pilot is reviewed. Do not start the other eight realms in this package.
+
 ## In scope
 
 - **Preserve the strongest existing work.** Retain 25 moving parts built from 17 paintings, subject to quality and rights checks. Reuse the infant and Sam plates, terrain geometry and layered sky. Refine the older-looking Zal, mismatched creature finishes and competing bright details near the HUD.
@@ -18,13 +24,13 @@ Give *Child of Alborz* an original, hand-painted Persian fantasy identity that c
 
 - **One illustrated Sistan closing scene.** After the mountain descent, show the beginning of Zal’s life with Sam in a single still. This adds no playable area. Keep the closing illustration outside the Nest pilot.
 
-- Wait for explicit approval of the direction and plan before production. Preserve useful rigging and limit the first production milestone to the pilot.
+- Preserve useful rigging. Phase 1A approval is complete; review the First Nest pilot before expanding asset production beyond the first realm.
 
 **Ownership.** Astra handles art direction and final visual review, Sol handles approved painting and integration, and Luna handles repeatable checks. The Game Director owns the playable route and release. The owner approves any expansion beyond the pilot or additional spending.
 
 ## Three-day jam
 
-The [team roadmap](../ROADMAP.md#L7-L15) targets nine playable sections. Begin art production only after explicit approval and limit it to the Nest pilot until review. No follow-up phase or second childhood design is planned. Reconsider future work only if the jam results warrant it.
+The [team roadmap](../ROADMAP.md#L7-L15) targets nine playable sections, a 30-minute maximum, and at most three shared asset packs. Art production is underway only for the First Nest and reusable foundations. No after-jam production phase or second childhood design is committed; revisit later work after the jam results.
 
 | Target | Work | Evidence before moving on |
 | --- | --- | --- |
@@ -52,10 +58,12 @@ The [homecoming scene](../NARRATIVE_FA.md#L1710-L1722) returns to the opening ne
 
 ## Approval and open questions
 
-**Ready for the owner’s decision.** Approve the visual direction and authorize the Nest pilot alone, or request a revision. The two Game Director questions above affect later scenes. No unresolved story decision blocks the Nest. Review the pilot evidence before commissioning further art. There is no commitment beyond the jam.
+**Phase 1A approved; Phase 1B in review.** The current package records the approved direction and the revised character foundation. Complete and review the First Nest environment and assembled visual pilot before expanding production. The two Game Director questions above affect later scenes, not this character package. There is no commitment to after-jam production.
 
 ### Supporting documents
 
 - [Visual direction and asset inventory](VISUAL_DIRECTION_AND_INVENTORY.md)
 - [Godot art specifications and production safeguards](GODOT_ART_SPECIFICATIONS.md)
 - [Three-day art schedule and acceptance checks](JAM_SCHEDULE_AND_QA.md)
+- [First Nest character handoff](FIRST_NEST_CHARACTER_HANDOFF.md)
+- [Character asset manifest and provenance](CHARACTER_ASSET_MANIFEST.md)

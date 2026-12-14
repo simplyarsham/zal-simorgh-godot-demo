@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://character_showcase/performance.gd" id="cue"]
+[ext_resource type="AnimationLibrary" path="res://character_showcase/sepidak_cues.tres" id="clips"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_body.png" id="body"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_head.png" id="head"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_speak.png" id="speak"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_wing.png" id="wing"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_wing_open_v2.png" id="open"]
+[ext_resource type="Texture2D" path="res://art/first_nest_characters/sepidak_foot.png" id="foot"]
+
+[node name="Sepidak" type="Node2D"]
+texture_filter = 4
+script = ExtResource("cue")
+performance_library = ExtResource("clips")
+head_path = NodePath("Body/Head/Paint")
+speaking_face = ExtResource("speak")
+eye_center = Vector2(0.69, 0.419)
+eye_radius = Vector2(0.115, 0.064)
+lid_color = Color(0.77, 0.61, 0.43, 1)
+wing_joints = Array[NodePath]([NodePath("Body/FarWing/Paint"), NodePath("Body/NearWing/Paint")])
+open_wing_texture = ExtResource("open")
+open_wing_offset = Vector2(-105, -43)
+open_wing_scale = Vector2(0.39, 0.35)
+
+[node name="Body" type="Node2D" parent="."]
+position = Vector2(0, -37)
+z_index = 4
+
+[node name="Paint" type="Sprite2D" parent="Body"]
+texture = ExtResource("body")
+centered = false
+position = Vector2(-64, -53)
+scale = Vector2(0.70, 0.70)
+
+[node name="Head" type="Node2D" parent="Body"]
+position = Vector2(15, -33)
+z_index = 5
+
+[node name="Paint" type="Sprite2D" parent="Body/Head"]
+texture = ExtResource("head")
+centered = false
+position = Vector2(-37, -67)
+scale = Vector2(0.63, 0.63)
+
+[node name="FarWing" type="Node2D" parent="Body"]
+position = Vector2(10, -13)
+z_index = -2
+
+[node name="Paint" type="Sprite2D" parent="Body/FarWing"]
+texture = ExtResource("wing")
+centered = false
+position = Vector2(-57, -22)
+scale = Vector2(0.59, 0.56)
+modulate = Color(0.81, 0.84, 0.84, 1)
+
+[node name="NearWing" type="Node2D" parent="Body"]
+position = Vector2(5, -12)
+z_index = 2
+
+[node name="Paint" type="Sprite2D" parent="Body/NearWing"]
+texture = ExtResource("wing")
+centered = false
+position = Vector2(-61, -22)
+scale = Vector2(0.59, 0.56)
+
+[node name="FarFoot" type="Node2D" parent="Body"]
+position = Vector2(10, 32)
+z_index = -2
+
+[node name="Paint" type="Sprite2D" parent="Body/FarFoot"]
+texture = ExtResource("foot")
+centered = false
+position = Vector2(-13, -7)
+scale = Vector2(0.55, 0.57)
+modulate = Color(0.82, 0.84, 0.84, 1)
+
+[node name="NearFoot" type="Node2D" parent="Body"]
+position = Vector2(-5, 33)
+z_index = -1
+
+[node name="Paint" type="Sprite2D" parent="Body/NearFoot"]
+texture = ExtResource("foot")
+centered = false
+position = Vector2(-13, -7)
+scale = Vector2(0.58, 0.57)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

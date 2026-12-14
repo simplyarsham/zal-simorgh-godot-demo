@@ -4,6 +4,8 @@
 
 # Scope and assumptions
 
+The jam prototype covers nine levels in at most 30 minutes, including the opening and ending. Use the [25-minute route and five-minute allowance](LEVEL_DESIGN.md#prototype-pacing) for playtest planning. Cap asset and level design production at [three shared packs](art/VISUAL_DIRECTION_AND_INVENTORY.md#asset-priorities). Current art production remains scoped to The First Nest and reusable foundations.
+
 Plan around three working days, one developer directing Codex, ready access to the existing artwork and a short review window with Persian readers and new players. No assumed overnight production, extra staff or proven model throughput. Effort ratings compare work within this project. They are estimates. The first exported crossing will show whether nine playable sections can be completed in time.
 
 - **Minimum jam release.** All nine sections remain connected and playable. Keep one distinct action and one relevant learning moment in each. Reuse actors, terrain, cues and dialogue controls. Include local branches, a small set of discoveries, one defensive action, a wind puzzle, automatic checkpoint resume, the farewell and life in Sistan. Ship a verified standalone Windows package. Target 1080p at 60 FPS and report actual measurements.
