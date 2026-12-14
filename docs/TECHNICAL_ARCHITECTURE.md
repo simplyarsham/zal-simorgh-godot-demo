@@ -86,7 +86,8 @@ Run the baseline commands from [the level design notes](https://github.com/simpl
 - Target 1920 × 1080 at 60 FPS on ordinary Windows PCs. Benchmark the Intel integrated GPU first where available. Keep actual results distinct from targets. The development PC also has an RTX 3060 Ti.
 - Preserve the local older animation prototype. Start from the pinned GitHub source in an isolated checkout.
 - Continue after closing at the last lantern. Save discoveries as they happen without moving the spawn. Persist acquired skills, keepsakes, conversations, lasting puzzle changes, feather and ending state. Restore hazards and transient states safely.
-- Keep all nine sections playable. Simorgh’s Nest contains the tutorial. Branches rejoin locally before the forward exit.
+- Keep all nine short levels playable within a 30 minute prototype target. Simorgh’s Nest contains the tutorial. Branches rejoin locally before the forward exit.
+- Limit environment and design production to three shared packs at most. Reuse base geometry, characters, encounter patterns, props and interface.
 - Every main story scene is reachable without optional rewards or combat.
 - Do not overwrite approved hand edits through asset regeneration.
 - Preserve provenance and submission records for source, art, fonts, sounds, generated content and licenses.
@@ -135,3 +136,16 @@ The repository includes Vazirmatn license text. A repository wide license, expor
 
 Keep the original pinned revision and its verified package. Each milestone must leave the game launchable. Build each new section behind a valid route. Replace the broken old archive only after the new archive independently passes extraction, import and route checks. Do not claim a runtime, performance, export or playtest result until that check has been executed.
 
+
+
+## 30 minute, three pack prototype boundary
+
+The 30 minute figure is a design target for a typical first play session, not a guaranteed wall-clock limit for every player. Plan approximately 25 minutes for the core route and reserve a few minutes for optional discoveries and retries. Measure at least five first playthroughs. If the route runs long, remove repeated traversal, optional scenes and redundant dialogue before cutting required story beats.
+
+Create no more than three environment and design packs for all nine levels. Keep shared base geometry, actor rigs, collision patterns, visual warning language, dialogue UI, checkpoint, interaction and audio systems reusable. Level-specific art should be limited to small signature props, material and palette changes, and layout composition. Do not create a unique biome system, shader or mechanic for each level.
+
+Group levels 1–3 as Nest and Mountain Growth, 4–6 as Water and Story, and 7–9 as Wind and Return. These groups are proposed asset boundaries. Validate that one pack can visually support its three levels before expanding the pack inventory. A pack that needs a separate bespoke sub-library for each level defeats the production constraint.
+
+The full Persian narrative document remains the creative reference. The prototype implements a concise representative arc. Prioritize rescue, childhood curiosity, the Echo Demon conversation, the painter’s acceptance, news of Sam, the dragon passage, Zal’s choice, Simorgh’s farewell and the reunion. Hidden characters, all 27 keepsakes, every line and the later epilogue are optional reference material, not required scope.
+
+Each level should include only its central play lesson, one essential story exchange and at most one brief optional discovery. Keep interactions skippable and avoid forced reading. Use persistent progress to resume safely at the last lantern.
