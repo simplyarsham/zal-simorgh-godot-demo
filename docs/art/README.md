@@ -52,7 +52,7 @@ The [existing poses](https://github.com/simplyarsham/zal-simorgh-godot-demo/blob
 
 The [homecoming scene](../NARRATIVE_FA.md#L1710-L1722) returns to the opening nest with Zal looking older and more experienced. The [optional epilogue](../NARRATIVE_FA.md#L1955-L1963) takes place years later.
 
-**Forest.** Both the [Persian scene](../NARRATIVE_FA.md#L600-L642) and [level plan](../LEVEL_DESIGN.md#L33-L45) specify a Thorn Roller and a stream that opens flower platforms. Use these as the art reference. Flag the [roadmap’s wolf and wind puzzle](../ROADMAP.md#L27-L33) for the Game Director before producing forest art.
+**Forest and cliffs.** The [forest route](../LEVEL_DESIGN.md#2-many-voiced-forest) calls for a Thorn Roller and water that opens flower platforms. The [Pack 1 audit](PACK_1_ASSET_INVENTORY.md#later-pack-1-additions) records the open choice between the shepherd and eagle for the cliffs. Confirm the encounter before painting it.
 
 **Finale.** Follow the [Persian script](../NARRATIVE_FA.md#L1780-L1951) for the art proposal. Zal meets Sam, receives the feather from Simorgh and descends with Sam. The [English design](../GAME_DESIGN.md#L27-L35) places the gift earlier. Flag the timing difference before illustrating the farewell.
 

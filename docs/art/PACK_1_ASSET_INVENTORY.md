@@ -1,43 +1,55 @@
-# Pack 1 Asset Inventory — Nest and Mountain Growth
+# Pack 1 · Nest and Mountain Growth
 
-## Scope and status
+**Start with the three-branch repair in The First Nest.** It needs nearly every movement cue, plus a small water puzzle and a directed gust. Build those once here. The forest reuses the water response and the cliffs reuse the wall contact.
 
-Pack 1 serves levels 1–3: The First Nest, Many-Voiced Forest, and Alborz Cliffs. It includes the shared character, terrain, interface, and effect foundations reused across those levels. The route budget is 25 minutes plus a five-minute allowance, within the 30-minute prototype target.
+The [pacing table](../LEVEL_DESIGN.md#prototype-pacing) budgets **8 minutes** for Pack 1 (3:30 + 2:00 + 2:30) inside the nine-level, 30-minute prototype. The Nest returns in level 9 with different staging and light. Production covers the Nest and shared pieces until pilot review. The other rows estimate later needs.
 
-This is an inventory, not a production approval or a claim that Pack 1 is complete. Current production remains limited to The First Nest visual pilot and reusable foundations. Level 2 and 3 entries below are planning requirements only. Existing files are reuse candidates until they pass gameplay-scale, collision, style, and rights checks.
+This audit compares tracked files at [e5382f1](https://github.com/simplyarsham/zal-simorgh-godot-demo/tree/e5382f1) with the [playable route](../LEVEL_DESIGN.md#1-first-nest), [Persian scenes](../NARRATIVE_FA.md) and [control requirements](../TECHNICAL_ARCHITECTURE.md#30-minute-three-pack-prototype-boundary). File presence establishes what can be tried. In-game fit, controller transitions, performance and release rights still need review.
 
-**Status terms:** *Present* means a matching file or system exists. *Reuse candidate* means an older/demo resource that still needs review and integration. *Missing* means no dedicated production asset was found in the repository. *Procedural* means Godot code, shaders, or particles can provide the visual without a new painted image.
+## First Nest production checklist
 
-## Shared foundations
+Each row names a reusable piece or action. Counts describe placements and states. Several states can share one painting.
 
-| Asset family | Pack 1 need | Current repository status |
+| When | Pieces and visible changes | What to use or make |
 | --- | --- | --- |
-| Playable and story characters | Young Zal, Simorgh, and Sepidak with consistent in-world scale, portraits or dialogue presentation, and the reviewed cues needed by levels 1–3. | **Present:** Phase 1B character parts, Godot scenes, cue libraries, and review gallery. Controller integration into a complete level remains unverified. |
-| Forest and cliff characters | Noushin for the forest meeting; the shepherd for the cliffs story beat; a small goat group for the passage puzzle. | **Missing:** no dedicated Pack 1 art found for these characters or animals. The current level timing table treats the shepherd meeting as a core beat; retain the eagle encounter as optional/cut unless the Game Director changes that decision. |
-| Environment depth | Sky, distant and near mountain ridges, moving clouds, a waterfall or stream view, playable terrain, and optional foreground foliage on separate depth layers. | **Reuse candidates:** `alborz/art/world/alborz.webp`, `cloud.png`, and `alborz/scripts/skyline.gd`. The panorama is a single image; individual production parallax layers and a separate waterfall asset were not found. |
-| Modular ground and climbing terrain | Repeatable rock middle, left and right caps, vertical cliff/wall faces, climbable seams, broad safe recovery floor, and a thin one-way branch shelf. Match each visual top to its collision shape. | **Partial:** `rock_platform.png` and `terrace.gd` provide a starting strip and procedural geometry. A reviewed modular platform set and level-specific collision layouts are not present. |
-| Trees and vegetation | Reusable trunk, roots, branch forks and canopy silhouettes; juniper, grass, flower and leaf clusters with enough variation for the nest, forest, and cliffs. | **Reuse candidates:** `juniper.png`, `grass.png`, `flowers.png`, and `branch.png`. A modular trunk/root/canopy kit, distinct climb forks, and nonrepeating variations are missing. |
-| Shared interface and typography | Persian dialogue panel, speaker label, interaction prompt, current-control tutorial hint, brief collectible/checkpoint feedback, and one optional illustrated-book frame. Keep text live and right-to-left shaped in Godot. | **Present:** Vazirmatn fonts and license. **Reuse candidate:** older UI is drawn in `garden_demo.gd`; there is no approved reusable First Nest UI scene yet. Build simple frames, prompts, and transitions with native Godot UI. |
-| Common effects | Readable jump/landing, branch pickup and repair feedback, wind direction, drifting leaves, water ripples/splashes, flower opening, stone movement, and clear enemy warning/recovery cues. | **Partial/procedural:** the demo draws some particles and cues. A reviewed, reusable First Nest effect set is missing. Prefer particles, tweens, and shaders over one-off raster art. |
-| Checkpoint and interaction language | Unlit/lit checkpoint lantern, required-object prompt, optional-discovery marker, and save/continue feedback. Reuse the same shapes and states across the three levels. | **Procedural candidate:** `garden_demo.gd` draws a checkpoint lamp and interaction feedback. These are not yet a production component integrated with the pilot. |
+| Opening · 0:00–0:40 | Sam leaves infant Zal, Simorgh rescues him, seasons pass, the child wakes, a gust scatters three twigs. | Stage [Sam](../../alborz/art/sam/), [infant poses](../../alborz/art/baby/), Simorgh and the mountain plate. Compose the rescue, seasonal transitions, wake and scatter. Provide advance and skip. |
+| Home landmark | Large roost on a perch and a distinct small practice nest visible from above. Leave three recognizable gaps, then show a solid rim. | Try the existing nest for the roost. Make one damaged small nest and a fitted woven repair overlay. One interaction completes all three gaps. |
+| All three pickups | One forked twig silhouette, three placements, available and collected states. The last twig floats, catches the light, then settles across the gap. | Make a readable pickup separate from scenery. Reuse it for the beak, hand, nest sockets and HUD. Keep count through retries. Reserve Simorgh’s special feather for the farewell. |
+| First lip · 0:40–1:10 | Sepidak calls and hops a low root. A higher ledge shows why holding jump helps. | Adapt the hop and run. Supply a root, warm solid ledge, talk marker and pickup prompt. |
+| Fork · 1:10–1:50 | Grippable bark, fork, upper perch and thin woven catch shelf with open space underneath. | Make trunk and fork modules. Animate two wingbeats and a peek. Show a distinct second jump, wall slide and push-off. |
+| Pool · 1:50–2:30 | Trickle, pool banks, flow direction, tilting bark diverter, floating log, drops, patterned ripples, folded leaf opening in sunlight. | Make separate bark, log and hinged leaf pieces. Animate flow, log travel, ripple timing and reveal with Godot. Bark redirects water. The leaf later aims air. |
+| Gust · 2:30–3:00 | Sepidak ruffles before the puff. Leaves indicate direction. Root shelter, narrow gap, lower return and a safe landing remain visible. | Reuse the root, turn the open leaf, animate loose leaves and hair response. Distinguish guard, dodge, drift, dash and recovery. No damage cue for this puff. |
+| Repair and exit · 3:00–3:30 | Sepidak tries his beak, Zal kneels and weaves, the rim closes. Simorgh asks a question. A lantern marks the forest path. | Attach the twig to beak and hand in turn. Add a kneel and weave pose, reply selection, repair feedback and lit checkpoint. Show the repaired state on Continue. |
+| Pool discovery | Turtle, lit pattern and one illustrated book entry. | The [pilot brief](README.md#in-scope) calls for the turtle as the creature sample. Its encounter is optional for players. Provide idle and point poses. Book and replay controls stay available if skipped. |
 
-## Level-specific asset checklist
+## What the repository already provides
 
-| Level | Minimum scene assets and states | Current status and scope notes |
+| Source | Reuse first | Remaining work |
 | --- | --- | --- |
-| **1. The First Nest** | Main roost and small practice nest; damaged/repaired nest states; one branch pickup design placed three times; tree trunk, roots, forked branch and woven one-way shelf; solid ledges and a safe lower return path; pool/stream, bark or leaf water deflector, floating log, ripple/pattern states; checkpoint lamp; gust/leaf indicators; landing and repair feedback. Optional turtle with one book entry. | **Partial:** existing nest, branch, rock, and landscape images are candidates. No nest repair state pair, dedicated water/log/puzzle art, or turtle art was found. The turtle and book can be cut without blocking repair. |
-| **2. Many-Voiced Forest** | Pack 1 tree and cliff pieces arranged as a canopy route; safe double-jump basin; blocked/open water path; flowers with closed and open platform states; Noushin dialogue actor; one Thorn Roller with rest, warning, rolling, and recovery poses; a visual route cue for bird calls or ripples. | **Partial:** juniper, grass, flowers, and generic bird code are candidates. Flower-platform states, water-route art, Noushin, and a Thorn Roller were not found. A small woodpecker silhouette is optional; ripples or sound can carry the cue with less art. |
-| **3. Alborz Cliffs** | Reusable cliff faces, climbable seams and safe ledges; a small movable-stone set with its before/after route states; goat group and shepherd dialogue actor; one Stone Clinger with rest, preparation, attack, and recovery poses; dust or impact feedback. | **Partial:** rock strip and procedural terrace code are candidates. Goat, shepherd, movable-stone states, and Stone Clinger production art were not found. The trapped eagle is optional and excluded from the minimum pack. |
+| [Character scenes and libraries](../../alborz/character_showcase/) · [35 preview clips](../../studio/review/animations/README.md) | Zal 15, Simorgh 11, Sepidak 9. Use locomotion, ordinary jump phases, facial acting, flight and conversation. | Check contact and scale when driven by gameplay. Adapt Sepidak’s walk, hop, flap, curious and playful cues for the demonstrations. Add the beak attempt and Zal’s repair action. |
+| [Legacy Zal controller](../../alborz/scripts/zal_controller.gd) | Existing procedural poses for sliding, drifting, dash, block and roll are candidates. | The reviewed Zal library lacks named second jump, wall slide and launch, glide, dash, guard, dodge and weave clips. Compare existing poses first. Coordinate state ownership with the Game Director. The demo gates air jump, walls and dash by chapter, while the tutorial needs them from spawn and after retry. |
+| [World textures](../../alborz/art/world/) and [skyline](../../alborz/scripts/skyline.gd) | Start with the Alborz panorama, moving cloud, juniper, grass, flowers, branch, rock strip and nest. | Separate near ridge, waterfall and mist, foreground leaf masks and playable plane. Add trunk, roots, fork and canopy pieces. Keep the route readable during pans. |
+| [Terrace drawing](../../alborz/scripts/terrace.gd) | Reuse the cliff and shelf drawing approach. | Fit left cap, repeating middle, right cap and tiled face to solid collision. Give climb seams and woven one-way shelves different edges. Vary decoration independently of landing width. |
+| [Demo interface and sound](../../alborz/scripts/garden_demo.gd) and [showcase](../../alborz/character_showcase/showcase.gd) | Lamp, panels, notices, chime, melody, Persian labels and bundled Vazirmatn fonts. | Extract reusable states below. The five-passage demo and isolated showcase do not establish a playable Nest. |
 
-## Reuse and production rules
+## Shared feedback to build in Godot
 
-- Paint one branch pickup and place it three times; create nest repair through a clear swap or overlay rather than three unique branch assets.
-- Reuse Pack 1 tree, rock, cloud, and ridge pieces across levels 1–3. Change layout, scale, overlap, light, and palette to avoid obvious repetition.
-- Keep required and optional content distinct. The turtle/book, woodpecker, and trapped eagle are optional candidates; exclude them before cutting required route readability or story beats.
-- Use one readable enemy design per planned encounter. Four distinct poses/states are enough to establish rest, warning, action, and recovery; avoid a large enemy animation library for this short prototype.
-- Treat legacy files and demo drawing code as candidates, not approved finished assets. Preserve their source, test art and collision together at the 1280 × 720 logical view and 0.794 exploration zoom, and keep source artwork separate from optimized runtime files.
-- Do not generate the Level 2 or Level 3 assets as part of the current First Nest pilot. Review and approve the completed Pack 1 scope before expanding production beyond the first realm.
+- **Navigation and progress.** Use one empty and lit lantern component at all three exits, a clear onward cue, resume location, saved feedback and retry notice on save failure. Show a safe landing or repeat demonstration after repeated misses.
+- **Persian UI.** Provide a compact three-twig counter, dash readiness, hand bracket, speech marker, page fold, subtle secret movement and pickup notice. Show a single delayed hint with the current keyboard or controller binding and clear it on success.
+- **Conversation and book.** Use live right-to-left text, letterbox, speaker, choice focus, speed, reveal, advance, skip and replay. Share focus styling across book, pause, settings and Continue. Include illustration, credit and source fields for optional entries.
+- **Motion and audio.** Pair footfalls, jump and landing dust, pickup, weaving, lantern, bird call, wingbeat, gust, drip, splash, stone movement and hazard sounds with visible changes. Reuse particles, shader motion and tweens. Keep wind direction, ripple timing and warnings readable with audio muted and motion reduced.
 
-## Repository reference
+## Later Pack 1 additions
 
-The current art files are under `alborz/art/`; procedural candidates are under `alborz/scripts/`; Phase 1B character sources, review renders, and provenance are indexed by the [character handoff](FIRST_NEST_CHARACTER_HANDOFF.md) and [character asset manifest](CHARACTER_ASSET_MANIFEST.md). The story and route source is [LEVEL_DESIGN.md](../LEVEL_DESIGN.md).
+| Level | Reuse from the Nest | Dedicated work still needed |
+| --- | --- | --- |
+| [Many-Voiced Forest](../LEVEL_DESIGN.md#2-many-voiced-forest) · 2:00 | Arrange trunks and canopy above a safe basin. Reuse streams, ripples, ledges and lantern at the trail join. | Noushin with a drawing of birds, leaves and Zal (R02_NOUSHIN). Thorn Roller at rest, spines raised, rolling and recovering. Blocked and flowing water, closed bud and open landing flower. Pair calls with visible trail ripples. Optional woodpecker and reviewed forest page. |
+| [Alborz Cliffs](../LEVEL_DESIGN.md#3-alborz-cliffs) · 2:30 | Extend the grippable faces over a broad recovery floor. Reuse the lantern on the lower return and show the river valley below. | Stone Clinger at rest, preparing, moving and recovering. One reusable goat design with waiting and crossing poses, movable stone and clear blocked/open passage. Optional geography page. Hold encounter artwork pending the choice below. |
+
+**Cliff encounter remains open.** The pacing table names the shepherd. The detailed level section allows one optional meeting with either the shepherd or the injured eagle. The Persian scene R03_SHEPHERD precedes a hidden eagle rescue. Budget one encounter slot. The shepherd needs a greeting and pointing pose. The eagle needs trapped and released states. Avoid commissioning both.
+
+## First review
+
+Assemble the roost, three pickups, fork, pool and gust in one test scene. Compare a 1280 × 720 capture at 0.794 exploration zoom with 1080p output. Check that the player can distinguish shelf from solid rock, locate the damaged nest, follow the ripples silently, recover a missed jump without losing twigs and recognize the repaired nest after Continue. Time the opening through the lantern against 3:30.
+
+Keep [source sheets](../../studio/sheets/), [approved references](../../studio/review/first_nest_v01/), [character provenance](CHARACTER_ASSET_MANIFEST.md) and runtime files separate. Record new sources, permissions, pivots, dimensions and review captures using the [Godot art specifications](GODOT_ART_SPECIFICATIONS.md).
