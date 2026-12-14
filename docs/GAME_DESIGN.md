@@ -98,10 +98,21 @@ The full reference review is in [Design references for Zal’s journey](https://
 
 ## Scope decisions
 
-- The jam target is all nine connected realms, with the tutorial inside Simorgh’s Nest.
+- The prototype has a 30 minute maximum target. Its main path includes all nine concise connected levels, with the tutorial in Simorgh’s Nest.
+- Create at most three shared asset and design packs, with about three levels per pack. Build variation through layout, lighting and selected story props.
+- Keep the main story within about 25 minutes, with a small allowance for short optional scenes and retries. Validate actual first-play times with children and inexperienced players.
 - The player is Zal, and his full childhood story ends with reunion and a new life with Sam.
 - Exploration and action lead. Combat is limited and avoidable where practical.
 - Windows is required. A browser build is conditional on successful testing and remaining time.
 - The performance target is 1920 × 1080 at 60 FPS on ordinary Windows PCs. This is a target, not a measured result.
 - Continue resumes at the last checkpoint and retains discoveries, skills, conversations and lasting puzzle changes.
 - The planning interview is complete. These docs describe an approved creative direction. Implementation has not been authorized.
+
+
+## Prototype length and reusable packs
+
+The full Persian creative blueprint in [NARRATIVE_FA.md](NARRATIVE_FA.md) records the broader story, character dialogue, hidden characters, 27 keepsake ideas and optional epilogue. It is the reference for the game's mindset and future growth. The playable prototype is a focused selection of its core arc. It has nine short levels and a 30 minute maximum design target. It does not need every dialogue branch, hidden scene or collectible in the complete blueprint.
+
+Use three shared environment and design packs at most. Pack boundaries are production groupings, not hard story boundaries. Reuse base platforms, props, lighting treatments, actors, creature behaviors and puzzle rules. Make each level feel different through composition, a few signature features and the story beat. Do not make nine bespoke biome asset libraries.
+
+A proposed time budget gives the main route roughly 22 to 25 minutes, with only a few minutes of optional content. Keep dialogue scenes short and skippable. A full book entry or hidden character should be optional. First-play tests establish whether the prototype fits the intended time. This is a target until measured.
