@@ -1,5 +1,7 @@
 # Pack 1 · Nest and Mountain Growth
 
+Track scene completion in the [story, art and animation checklist](STORY_ASSET_CHECKLIST.md#pack-1). This inventory identifies the source pieces to reuse.
+
 **Start with the three-branch repair in The First Nest.** It needs nearly every movement cue, plus a small water puzzle and a directed gust. Build those once here. The forest reuses the water response and the cliffs reuse the wall contact.
 
 The [pacing table](../LEVEL_DESIGN.md#prototype-pacing) budgets **8 minutes** for Pack 1 (3:30 + 2:00 + 2:30) inside the nine-level, 30-minute prototype. The Nest returns in level 9 with different staging and light. Production covers the Nest and shared pieces until pilot review. The other rows estimate later needs.
