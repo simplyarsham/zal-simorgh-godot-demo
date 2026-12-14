@@ -1,0 +1,10 @@
+# Godot-generated editor/import cache (recreated when the project is opened)
+**/.godot/
+
+# Common local/editor files
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+**/node_modules/
+*.tmp
+*.bak

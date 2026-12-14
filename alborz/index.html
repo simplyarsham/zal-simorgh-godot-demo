@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zal &amp; Simorgh · The mountain path</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d192a;color:#ffefd0;font:16px Georgia,serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,160svh,1560px);padding:10px 2vw}
+header,footer,nav,#touch{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:10px 0;flex-wrap:wrap}
+strong{font-size:clamp(20px,2.4vw,36px);font-weight:normal}
+small,button,footer{font:13px system-ui,sans-serif;letter-spacing:.025em}
+small{color:#d5b078;margin-left:12px}
+button{color:inherit;background:#182c43;border:1px solid #536274;border-radius:6px;padding:8px 14px;cursor:pointer;touch-action:none}
+button:is(:hover,[aria-pressed=true]){background:#ffdfaa;color:#192637;border-color:#ffdfaa}
+canvas{display:block;width:100%;height:auto;outline:1px solid #bd9254;outline-offset:3px;touch-action:none}
+footer{color:#d2dbe0}
+#touch{display:none}
+@media(pointer:coarse){#touch{display:flex}#keys{display:none}button{padding:10px 16px}}
+@media(max-width:750px){small{display:none}main{padding:6px 12px}nav{gap:5px}button{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><strong>Zal &amp; Simorgh</strong><small>THE MOUNTAIN PATH</small></div>
+<nav aria-label="View"><button id="trail" aria-pressed="true">Play</button><button id="rigs">Puppets</button><button id="story">Story poses</button></nav></header>
+<canvas width="1280" height="720" aria-label="Zal's mountain trail">Canvas support is required.</canvas>
+<footer><span id="keys">Move with ← → or A / D &nbsp; · &nbsp; Space to jump</span>
+<div id="touch"><button data-key="ArrowLeft">←</button><button data-key="ArrowRight">→</button><button data-key="Space">Jump</button></div>
+<nav><button id="pause">Pause</button><button id="reset">Restart</button><button id="full">Full screen</button></nav>
+</footer></main>
+<script src="rigs.js"></script><script src="motion.js"></script><script src="demo.js"></script>
+</body></html>
