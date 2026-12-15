@@ -34,4 +34,6 @@ The `.godot/` editor cache is intentionally excluded from Git; Godot regenerates
 
 ## Contribute
 
+For current scope, the First Nest production boundary, the Persian dialogue-linked asset checklist, and setup on a new computer, start with [DEVELOPER_HANDOFF.md](DEVELOPER_HANDOFF.md).
+
 Fork the repository, make a branch for your change, then open a pull request. See [`CONTRIBUTING.md`](CONTRIBUTING.md). The repository is public, so anyone can view and fork it. Direct push access is reserved for collaborators the owner adds in GitHub settings.
