@@ -4,6 +4,8 @@ Give *Child of Alborz* an original, hand-painted Persian fantasy identity that c
 
 ## Production status
 
+The owner welcomed the [Pack 1 concept collection](../../studio/review/pack_1_concepts_v01/index.html). Its nine boards cover the three levels, terrain, interactions, movement, cast, story and interface. Use these as visual references for the Nest pilot and reusable kit. Production assets and in-engine review remain pending.
+
 Use the [story, art and animation checklist](STORY_ASSET_CHECKLIST.md) to track all three packs against the Persian dialogue. It covers the opening through Sistan, with separate tasks for artwork and movement.
 
 Phase 1A's visual direction and concept references are approved. Phase 1B has produced the First Nest character foundation, editable animation cues, and the review gallery. See the [character handoff](FIRST_NEST_CHARACTER_HANDOFF.md), [asset manifest](CHARACTER_ASSET_MANIFEST.md), and [animation gallery](../../studio/review/animations/index.html).
