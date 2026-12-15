@@ -39,4 +39,10 @@ sound("scatter",.7,(t,m,l,h)=>(m+.09*h+l*2)*pulse(t,.084,.085)+.23*pluck(t,294)+
 sound("return",.71,(t,m)=>pluck(t,293.66)+.62*pluck(t-.09,440)+m*exp(-9*t),.26)
 sound("step",.13,(t,m,l,h)=>(m+.08*h+2*l)*pulse(t,.023,.02),.18)
 sound("select",.32,t=>pluck(t,523)*exp(-5*t),.2)
+const wood=t=>t<0?0:(sin(tau*214*t)+.64*sin(tau*403*t)+.31*sin(tau*676*t))*exp(-32*t)
+sound("knock",.31,(t,m)=>wood(t)+m*exp(-62*t),.55)
+sound("reply",1.3,(t,m)=>wood(t)+wood(t-.23)+.8*wood((t-.72)*.79)+.8*wood((t-.98)*.79)+m*exp(-62*t),.5)
+sound("slab",1.2,(t,m,l,h)=>(4*l+m*.5)*exp(-4*t)+.4*sin(tau*(88*t-32*t*t))*exp(-9*t)+(m+.1*h)*(pulse(t,.135,.022)+.58*pulse(t,.32,.034)+.38*pulse(t,.47,.02)),.68)
+sound("paper",.85,(t,m,l,h)=>(m+.09*h+l)*(.65*pulse(t,.13,.06)+pulse(t,.29,.12))+.12*pluck(t-.3,392),.28)
+sound("wing",1.45,(t,m,l)=>.9*pluck(t,293.66)+pluck(t-.13,440)+.7*pluck(t-.29,587.33)+.4*pluck(t-.52,880)+(l+m*.22)*pulse(t,.12,.1),.43)
 

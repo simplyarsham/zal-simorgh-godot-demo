@@ -9,9 +9,10 @@ func _draw():
 	var drift = Vector2(-stage*23,-99+stage*11)
 	draw_texture_rect(SKIES[0],Rect2(drift,Vector2(1504,846)),false)
 	for j in 3:
-		var t = smoothstep([1,4,6][j],[2,5,7][j],stage)
+		var t = smoothstep([0,4,6][j],[1,5,7][j],stage)
 		if t>0: draw_texture_rect(SKIES[j+1],Rect2(drift,Vector2(1504,846)),false,Color(1,1,1,t))
 	draw_rect(Rect2(0,0,1280,720),Color("0a254646"))
+	if stage>7: draw_rect(Rect2(0,0,1280,720),Color("e67142",0.15*(stage-7)))
 	var t = 0 if g.cfg.reduced else g.clock
 	for j in 4:
 		draw_texture_rect(CLOUD,Rect2(fposmod(j*593-t*7-pan.x*0.12,2080)-650,140+j*151,610,108),false,Color("fff1d451"))

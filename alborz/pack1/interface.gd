@@ -8,6 +8,8 @@ const INK = Color("102238")
 const JADE = Color("8edfd0")
 const DIM = Color("bfced5")
 var g
+var book = preload("kohan.gd").new()
+var return_to = "game"
 var mode = ""
 var parent = "main"
 var cursor = 0
@@ -39,6 +41,10 @@ func title(i):
 	return g.NAMES[i]
 
 func open(next):
+	if next=="book":
+		return_to = mode
+		book.index = g.page_index
+		book.revealed = false
 	mode = next
 	cursor = 0
 	fade = 0
@@ -68,7 +74,7 @@ func open(next):
 		"guide","book": actions = ["back"]
 		"complete":
 			parent = "main"
-			actions = ["repeat","main"]
+			actions = ["book","repeat","main"]
 		"confirm": actions = ["cancel","repeat"]
 	for j in actions.size():
 		if mode=="main": rows.append(Rect2(789,251+j*51,371,44))
@@ -145,6 +151,19 @@ func _input(e):
 		g.options()
 		g.save_game()
 		return
+	if mode=="book":
+		if e.is_action_pressed("journal") or e.is_action_pressed("menu") or e.is_action_pressed("ui_cancel"):
+			open(return_to)
+		elif e.is_action_pressed("hop") or e.is_action_pressed("use"): book.revealed = true
+		elif e.is_action_pressed("west"): book.turn(g,1)
+		elif e.is_action_pressed("east"): book.turn(g,-1)
+		elif e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
+			var x = get_local_mouse_position().x
+			if get_local_mouse_position().y<545: book.revealed = true
+			elif x<520: book.turn(g,-1)
+			elif x>750: book.turn(g,1)
+			else: open(return_to)
+		return
 	if mode=="game":
 		if g.story.scene!="":
 			if e.is_action_pressed("menu"):
@@ -168,8 +187,7 @@ func _input(e):
 			return
 		if e.is_action_pressed("menu") or e.is_action_pressed("journal"):
 			g.record()
-			open("pause")
-			if e.is_action_pressed("journal"): open("book")
+			open("book" if e.is_action_pressed("journal") else "pause")
 		return
 	if actions.is_empty(): return
 	if e.is_action_pressed("menu") or e.is_action_pressed("ui_cancel") or e.is_action_pressed("journal"):
@@ -232,6 +250,9 @@ func ornament(x,y,w):
 
 func _draw():
 	if mode=="": return
+	if mode=="book":
+		book.paint(self)
+		return
 	if mode=="game":
 		if g.story.scene!="": g.story.bubble(self)
 		else: hud()
@@ -244,10 +265,8 @@ func _draw():
 		ornament(975,110,147)
 		txt("زال و سیمرغ",746,190,458,52,IVORY,true)
 		txt("فرزند البرز",748,229,454,21,GOLD)
-		txt("◈    "+"دفتر نخست   •   البرز"+"    ◈",750,632,450,15,DIM)
-		draw_rect(Rect2(0,0,1280,720),Color("07182deb"))
-		txt(label("select"),0,107,1280,44,IVORY,true)
-		ornament(640,148,165)
+		txt("◈    "+"هنوز اینجام   •   از البرز تا سیستان"+"    ◈",750,632,450,15,DIM)
+
 	else:
 		draw_rect(Rect2(0,0,1280,720),Color("05152aa5"))
 		plate(Rect2(295,66,690,582),Color("0c2137fa"),GOLD)
@@ -255,19 +274,19 @@ func _draw():
 		draw_texture_rect_region(BLOSSOM,Rect2(891,562,110,104),Rect2(424,859,382,365))
 		var heading = label(mode)
 		if mode=="pause": heading = title(g.id)
-		if mode=="complete": heading = "رسیدی به آشیانه"
+		if mode=="complete": heading = "هنوز اینجام"
 		if mode=="confirm": heading = "مرحله از اول شروع شود؟"
 		txt(heading,300,132,680,35,IVORY,true)
 		ornament(640,157,191)
 		if mode=="guide": guide()
-		if mode=="book": journal()
+
 		if mode=="confirm":
 			txt(title(selection),300,246,680,28,GOLD)
 			txt("ذخیرهٔ این مرحله جایگزین می‌شود.",300,310,680,21)
 		if mode=="complete":
-			txt(title(g.id),300,211,680,28,GOLD)
+			txt("پایان سفر   •   سیستان",300,211,680,28,GOLD)
 			txt("زمان  "+duration()+"      •      "+"تلاش مجدد  "+str(g.retries),300,261,680,21)
-			txt("لاله‌های کوه   "+str(g.collected())+" از "+str(g.flowers.size()),300,300,680,20,JADE)
+			txt("پرهای سیمرغ   "+str(g.collected())+" از "+str(g.plumes.size()),300,300,680,20,JADE)
 	for j in rows.size():
 		var r = rows[j]
 		var active = cursor==j
@@ -299,37 +318,33 @@ func guide():
 		txt(names[i],535,192+i*46,425,20)
 		txt(keys[i],325,192+i*46,220,20,GOLD,true)
 
-func journal():
-	txt("راه آشیانه",320,225,640,34,GOLD,true)
-	txt(g.Routes.TITLES[g.room],330,277,620,26)
-	for i in g.starts.size():
-		gem(Vector2(452+i*47,324),11,GOLD if i<=g.room else DIM)
-	for i in g.flowers.size():
-		var found = g.flags.has("lily"+str(g.flowers.keys()[i]))
-		g.decor.paint(self,4,Vector2(470+85*i,457),74,IVORY if found else Color("53637b"))
-	txt("لاله‌های کوه   "+str(g.collected())+" از "+str(g.flowers.size()),320,516,640,21,JADE)
-
 func hud():
 	plate(Rect2(18,16,157,49),Color("091e32db"),Color("ba925a"))
 	for x in [41,49]: draw_line(Vector2(x,32),Vector2(x,49),IVORY,3,true)
-	g.decor.paint(self,4,Vector2(88,56),37)
-	txt(str(g.collected())+" / "+str(g.flowers.size()),102,47,63,18,IVORY,true)
-	var ready = g.player.charged
-	g.decor.paint(self,3,Vector2(207,66),55,Color.WHITE if ready else Color("3b526e99"))
+	g.decor.icon(self,3,Vector2(88,56),37)
+	txt(str(g.collected())+" / "+str(g.plumes.size()),102,47,63,18,IVORY,true)
+	for i in g.player.capacity:
+		g.decor.icon(self,4,Vector2(210+i*55,59),40,Color.WHITE if i<g.player.charges else Color("506e8499"))
 	if g.death>0:
 		draw_rect(Rect2(0,0,1280,720),Color("071731",0.57*smoothstep(0.0,0.35,0.48-g.death)))
 	if g.failed_save: txt("ذخیره انجام نشد",360,106,560,20,GOLD)
-	if g.passage>0 or g.help_time<=0 or (not g.cfg.hints and not Input.is_action_pressed("hint")): return
+	if g.passage>0: return
+	var extra = g.notice_time>0
+	if not extra and (g.help_time<=0 or (not g.cfg.hints and not Input.is_action_pressed("hint"))): return
 	var hint = g.Routes.HINTS[g.room].replace("{jump}","A" if g.pad else "Space").replace("{dash}","X" if g.pad else "Shift").replace("{grab}","LB" if g.pad else "L")
-	var opacity = smoothstep(0,0.4,g.help_time)
-	var w = clampf(F.get_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+74,400,850)
+	if extra: hint = g.notice
+	var heading = "سپیدک   ·   "+g.Routes.TITLES[g.room]
+	var opacity = smoothstep(0,0.4,g.notice_time if extra else g.help_time)
+	var hint_size = 20
+	while hint_size>16 and F.get_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,-1,hint_size).x>778: hint_size -= 1
+	var w = clampf(F.get_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,-1,hint_size).x+74,400,850)
 	draw_texture_rect(ribbon,Rect2(560-w/2,9,w+160,86),false,Color(1,1,1,0.88*opacity))
-	var gap = B.get_string_size(g.Routes.TITLES[g.room],HORIZONTAL_ALIGNMENT_LEFT,-1,20).x/2+21
+	var gap = B.get_string_size(heading,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x/2+21
 	for side in [-1,1]:
 		var edge = Vector2(640+side*gap,36)
 		draw_line(edge,edge+Vector2(side*49,0),Color(GOLD,0.6*opacity),1.2,true)
 		draw_set_transform(edge,PI/4)
 		draw_rect(Rect2(-3,-3,6,6),Color(GOLD,opacity))
 		draw_set_transform(Vector2.ZERO)
-	txt(g.Routes.TITLES[g.room],640-w/2,43,w,20,Color(GOLD,opacity),true)
-	txt(hint,640-w/2,77,w,20,Color(IVORY,opacity))
+	txt(heading,640-w/2,43,w,20,Color(GOLD,opacity),true)
+	txt(hint,640-w/2,77,w,hint_size,Color(IVORY,opacity))

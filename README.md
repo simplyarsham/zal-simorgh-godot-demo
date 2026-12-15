@@ -1,6 +1,6 @@
-# Zal & Simorgh — The climb to the nest
+# Zal & Simorgh — Still Here
 
-One Persian-language precision platforming level in nine connected rooms. Guide Zal back to Simorgh on the summit of Alborz. Each flag starts a new checkpoint. The five red mountain tulips are optional. A fall or spike hit restarts the current room. This build has no enemies or combat.
+Follow the child Zal from the nest on Alborz to his first meeting with Sam. The Persian story unfolds over nine checkpoint rooms and an interactive ending in Sistan. Read [the story and sources](docs/STILL_HERE.md) or [the Farsi script](docs/Still-Here.html). The HTML script can be opened locally in a browser.
 
 ## Play
 
@@ -10,11 +10,11 @@ Open `alborz/project.godot` in [Godot 4.8](https://godotengine.org/download/), a
 |---|---|
 | WASD or arrows | Move and aim |
 | Space or C | Hold for a higher jump, press again in the air for a second jump |
-| Shift or X | Dash in eight directions. Land or pass through a turquoise feather to recharge |
+| Shift or X | Dash in eight directions. Land or pass through a turquoise wind curl to recharge |
 | Hold Z or L against a wall | Grab, then use up or down to climb. Jump to push away. Rest on a ledge to recover grip |
 | E, Enter or Space | Advance dialogue. Left revisits the previous line and Esc skips |
 | Q / R | Show the current hint / retry the room |
-| Tab / Esc | Journal / pause |
+| Tab / Esc | Book / pause. Use left and right to turn pages, Space to reveal a reading |
 
 ## Verify
 
@@ -26,7 +26,7 @@ godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/
 godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/ridge.gd
 ```
 
-The first replay uses movement inputs through the entire climb and checks the ending and all five tulips. The second checks grip, hazards, retries and checkpoint state. Both use an in-memory save.
+Add `-- --direct` to the first replay to skip the high feather and take the resting ledge with a single dash. By default it checks all three feathers, the manuscript, the seven journal entries and the door interaction. The second test checks movement, retries, pickups and checkpoint state. Both use an in-memory save.
 
 ## Project map
 

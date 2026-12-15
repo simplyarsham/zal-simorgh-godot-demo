@@ -2,9 +2,7 @@ extends RefCounted
 
 # Dialogue timing is presentation-only. Even a rapid tap advances immediately.
 const SCREEN = Rect2(0,0,1280,720)
-const SHOTS = ["sistan","ledge","rescue","flight","nest"]
-const SHOT_BY_LINE = [0,0,0,0,1,2,3,4]
-const FOCUS = [Vector2(0.52,0.42),Vector2(0.66,0.46),Vector2(0.49,0.43),Vector2(0.55,0.40),Vector2(0.48,0.4)]
+const SHOTS = ["sistan","ledge","rescue","flight","nest","meeting","knocks","panels","panels","panels"]
 const SKIP = Rect2(18,15,168,47)
 const BACK = Rect2(55,635,196,63)
 const CONTINUE = Rect2(741,635,220,63)
@@ -53,11 +51,18 @@ func update(story,dt,reduce_motion):
 		if speaker!=who:
 			speaker = who
 			speaker_time = 0
-		var next = SHOT_BY_LINE[story.line] if story.scene=="intro" and story.line<SHOT_BY_LINE.size() else -1
+		var next = -1
+		match story.scene:
+			"sam": next = 5
+			"garden": next = 7
+			"stone": next = 2 if story.line in [1,2] else 1
+			"farewell": next = 8 if story.line>=5 else -1
+			"sistan": next = 9 if story.line<5 else 6
+			"door","answer": next = 6
 		if next!=shot:
-			if next>=0 and images.is_empty():
-				for id in SHOTS:
-					images.append(load("res://pack1/painted/opening/"+id+".png"))
+			if next>=0:
+				images.resize(SHOTS.size())
+				images[next] = load("res://pack1/painted/opening/"+SHOTS[next]+".png")
 			last_shot = shot
 			old_time = shot_time
 			shot = next
@@ -72,13 +77,18 @@ func update(story,dt,reduce_motion):
 func paint_shot(ui,idx,age,alpha):
 	var image = images[idx]
 	var size = image.get_size()
+	var region = Rect2(Vector2.ZERO,size)
+	if idx>=7:
+		var h = size.y/3.0
+		region = Rect2(1,(idx-7)*h+4,size.x-2,h-8)
+		size = region.size
 	var zoom = 1.0
 	if not reduced:
 		var t = smoothstep(0.0,9.0 if idx==0 else 6.0,age)
 		zoom += 0.032*(1.0-t if idx==1 else t)
 	var scaled = size*maxf(1280.0/size.x,720.0/size.y)*zoom
-	var at = (SCREEN.size-scaled)*FOCUS[idx]
-	ui.draw_texture_rect(image,Rect2(at,scaled),false,Color(1,1,1,alpha))
+	var at = (SCREEN.size-scaled)*Vector2(0.5,0.42)
+	ui.draw_texture_rect_region(image,Rect2(at,scaled),region,Color(1,1,1,alpha))
 
 func flourish(ui,x,y,width,alpha):
 	# A pair of fine tapered stems at the speaker's name.
@@ -97,13 +107,18 @@ func draw(ui,story):
 	var line = story.line
 	var row = story.LINES[story.scene][line]
 	var who = row[0]
-	var index = story.SPEAKERS.find(who)
+	var index = story.SPEAKERS.find(who) if shot<5 else -1
 	var mix = 1.0 if reduced else smoothstep(0.0,0.40,shot_time)
 	if shot>=0: paint_shot(ui,shot,shot_time,1.0)
 	if last_shot>=0: paint_shot(ui,last_shot,old_time,1.0-mix)
 	ui.draw_texture_rect(wash,SCREEN,false)
 	ui.plate(SKIP,Color("071b2bad"),Color("00000000"))
 	ui.txt("رد کردن    "+("Start" if ui.g.pad else "Esc"),SKIP.position.x,46,SKIP.size.x,17,LIGHT)
+	if story.scene=="door":
+		var tap = "A" if ui.g.pad else "E"
+		ui.txt("دو بار به در بزن    "+tap if story.knocks<2 else "گوش کن…",140,562,1000,30,LIGHT,true)
+		for j in 2: ui.gem(Vector2(621+j*38,620),9,GOLD if story.knocks>j else MUTED)
+		return
 	var appear = 1.0 if reduced else 1.0-pow(1.0-clampf(speaker_time/0.32,0,1),3)
 	var reveal = 1.0 if reduced else smoothstep(0.0,0.17,line_time)
 	var middle = 521 if index>=0 else 640
@@ -119,8 +134,10 @@ func draw(ui,story):
 		flourish(ui,middle,name_y-8,span,appear)
 		ui.txt(who,middle-130,name_y,260,24,Color(GOLD,appear),true)
 	else:
-		flourish(ui,middle,name_y-8,12,1)
-		ui.gem(Vector2(middle,name_y-8),6,GOLD)
+		if who!="":
+			flourish(ui,640,name_y-8,58,1)
+			ui.txt(who,400,name_y,480,23,GOLD,true)
+		else: ui.ornament(middle,name_y-8,126)
 	var size = 28
 	var width = 848 if index>=0 else 1020
 	while size>19 and ui.F.get_string_size(row[1],HORIZONTAL_ALIGNMENT_LEFT,-1,size).x>width:
@@ -132,6 +149,6 @@ func draw(ui,story):
 	ui.txt("ادامه    "+("A" if ui.g.pad else "E"),CONTINUE.position.x,672,CONTINUE.size.x,19,LIGHT,true)
 	var total = story.LINES[story.scene].size()
 	for j in total:
-		var at = Vector2(521+(j-(total-1)*0.5)*15,665)
+		var at = Vector2(middle+(j-(total-1)*0.5)*15,665)
 		if j==line: ui.gem(at,5,GOLD)
 		else: ui.draw_circle(at,2.2,GOLD if j<line else Color("647780"))

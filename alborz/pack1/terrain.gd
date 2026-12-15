@@ -5,6 +5,7 @@ const UPPER = Rect2(648,51,580,531)
 const BASE = Rect2(18,659,583,546)
 const LIFT = Rect2(631,809,619,261)
 var snow = false
+var causeway = false
 const ART = preload("painted/highland.png")
 const STONE = Rect2(42,24,348,349)
 const CRACK = Rect2(446,24,358,350)
@@ -28,6 +29,21 @@ func vines():
 			prev = p
 
 func _draw():
+	if kind=="track":
+		# The diagonal rails continue into the rock beneath the carriage.
+		var wood = preload("painted/heirloom.png")
+		draw_texture_rect_region(wood,Rect2(-21,-height-16,42,height+215),Rect2(599,990,48,158),Color("837475"))
+		for side in [-1,1]:
+			var x = 17*side
+			draw_line(Vector2(x,-height),Vector2(x,180),Color("382531"),6,true)
+			draw_line(Vector2(x+1,-height),Vector2(x+1,180),Color("c49b58"),1.5,true)
+			for j in 9: draw_circle(Vector2(x,111-j*39),2.6,Color("d8b27f"))
+		draw_texture_rect_region(wood,Rect2(-34,-height-25,68,31),Rect2(0,972,438,153))
+		return
+	if kind in ["slab","alcove"]:
+		var art = preload("details.gd")
+		draw_texture_rect_region(art.RELICS,Rect2(-3,-8,width+6,height+12),art.CUTS[6])
+		return
 	if kind=="lift":
 		draw_texture_rect_region(RIDGE,Rect2(-3,-5,width+6,64),LIFT)
 		return
@@ -37,6 +53,10 @@ func _draw():
 		return
 	if kind=="ceiling": draw_set_transform(Vector2(0,height),0,Vector2(1,-1))
 	var lip = clampf(width*1.08,125,298)
+	if width>400:
+		for i in 3:
+			draw_texture_rect_region(RIDGE,Rect2(i*width/3.0-3,-26,width/3.0+6,282),UPPER if snow else LOWER,Color("777f90") if kind=="pit" else Color.WHITE)
+		return
 	var edge = 0.045 if snow else 0.10
 	if kind=="fragile":
 		lip = height*1.23
@@ -76,3 +96,9 @@ func _draw():
 			uv.append((src.position+src.size*q)/tex.get_size())
 		var end = shade if i==0 else Color(shade,0)
 		draw_polygon(points,[shade,shade,end,end],uv,tex)
+	if causeway:
+		var mosaic = preload("painted/heirloom.png")
+		draw_texture_rect_region(mosaic,Rect2(-4,-6,width+8,54),Rect2(0,972,438,153))
+		for i in 2:
+			var x = (0.25+0.5*i)*width
+			draw_texture_rect_region(mosaic,Rect2(x-32,39,64,80),Rect2(468,835,318,174),Color("c2ab92"))

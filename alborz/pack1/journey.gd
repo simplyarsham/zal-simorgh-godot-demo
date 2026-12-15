@@ -1,8 +1,8 @@
 extends Node2D
 const Routes = preload("routes.gd")
-const NAMES = ["راه آشیانه"]
+const NAMES = ["هنوز اینجام"]
 var trial = "--ridge-test" in OS.get_cmdline_user_args() or "--nest-test" in OS.get_cmdline_user_args()
-var save_path = "user://ascent_trial.cfg" if trial else "user://alborz_ascent.cfg"
+var save_path = "user://cedar_trial.cfg" if trial else "user://alborz_cedar.cfg"
 var id = 0
 var world = Node2D.new()
 var camera = Camera2D.new()
@@ -23,7 +23,13 @@ var origins = []
 var starts = []
 var spikes = []
 var ceilings = []
-var flowers = {}
+var plumes = {}
+var notice = ""
+var notice_time = 0.0
+var page_index = 0
+var prompted = {}
+var settled = false
+var supports = []
 var feathers = []
 var blocks = []
 var spring = Vector2.ZERO
@@ -65,7 +71,7 @@ func _ready():
 		var effect = AudioStreamPlayer.new()
 		add_child(effect)
 		effects.append(effect)
-	for key in ["leap","rise","rush","step","land","grit","feather","flower","break","scatter","spring","return","select"]:
+	for key in ["reply","knock","paper","slab","wing","leap","rise","rush","step","land","grit","feather","flower","break","scatter","spring","return","select"]:
 		clips[key] = load("res://pack1/ascent_audio/"+key+".wav")
 	add_child(music)
 	options()
@@ -122,7 +128,7 @@ func save_game():
 
 
 func record():
-	saves[0] = {"flags":flags.duplicate(),"room":room,"time":elapsed,"falls":retries}
+	saves[0] = {"flags":flags.duplicate(),"room":room,"time":elapsed,"falls":retries,"ending":story.scene}
 	last = 0
 	save_game()
 
@@ -134,34 +140,62 @@ func begin(_index=0,resume=false):
 	retries = slot.get("falls",0)
 	elapsed = slot.get("time",0.0)
 	story.scene = ""
+	prompted.clear()
+	page_index = 0
 	story.block_use = false
 	story.presentation.reset()
 	world.show()
 	restore()
 	if not flags.has("intro"): story.start("intro")
+	elif slot.get("ending","") in ["sam","farewell","sistan","door","answer"]: story.start(slot.ending)
 	ui.open("game")
 	record()
 
 func stone(at,w,h=0,kind="stone",delta=Vector2.ZERO):
-	var mobile = kind in ["fragile","lift"]
+	var mobile = kind in ["fragile","lift","slab"]
 	var body = AnimatableBody2D.new() if mobile else StaticBody2D.new()
 	body.position = at
 	var shape = CollisionShape2D.new()
 	shape.shape = RectangleShape2D.new()
 	shape.shape.size = Vector2(w,h if h and kind!="fragile" else 900)
 	shape.position = shape.shape.size*0.5
+	shape.one_way_collision = kind=="alcove"
 	body.add_child(shape)
 	var art = preload("terrain.gd").new()
 	art.width = w
 	art.height = h
 	art.kind = kind
+	art.causeway = origins.size()==2 and w in [124,96]
 	art.snow = origins.size()>=7 or (origins.size()==6 and at.x-origins.back().x>=1088)
 	if kind=="pit": art.z_index = 1
 	art.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	body.add_child(art)
 	world.add_child(body)
+	if kind=="lift":
+		var rail = preload("terrain.gd").new()
+		rail.kind = "track"
+		rail.position = at+Vector2(w/2,24)
+		rail.rotation = Vector2.UP.angle_to(delta)
+		rail.height = delta.length()
+		rail.z_index = -1
+		world.add_child(rail)
 	if mobile:
 		blocks.append({"body":body,"art":art,"at":at,"w":w,"kind":kind,"delta":delta,"age":-1.0,"room":origins.size()-1})
+
+	if kind=="slab" or kind=="alcove":
+		for x in ([55,w-55] if kind=="slab" else [w*0.5]):
+			var post = Sprite2D.new()
+			post.texture = decor.RELICS
+			post.region_enabled = true
+			post.region_rect = decor.CUTS[7]
+			var rise = 588-at.y-h
+			post.scale = Vector2(0.38,rise/post.region_rect.size.y)
+			post.offset.y = -post.region_rect.size.y/2
+			post.position = Vector2(at.x+x,568)
+			if kind=="slab": supports.append(post)
+			post.z_index = -1
+			post.modulate = Color("ac9b89")
+			world.add_child(post)
 
 func roof(at,w):
 	stone(at-Vector2(0,540),w,540,"ceiling")
@@ -203,7 +237,13 @@ func bird(mother,at):
 func restore():
 	passage = 0
 	death = 0
-	help_time = 5.2
+	notice_time = 0
+	prompted.erase("dash")
+	prompted.erase("roof")
+	settled = false
+	for post in supports: post.rotation = 0
+	player.capacity = 2 if collected()==plumes.size() else 1
+	help_time = 7
 	spring_timer = 0
 	for f in feathers: f.cool = 0
 	for b in blocks:
@@ -230,10 +270,41 @@ func recover():
 	sound("scatter")
 
 func collected():
-	return flags.keys().filter(func(k): return k.begins_with("lily")).size()
+	return flags.keys().filter(func(k): return k.begins_with("plume")).size()
+
+func tell(key,message,seconds=5.0):
+	if prompted.has(key): return
+	prompted[key] = true
+	notice = message
+	notice_time = seconds
+
+func collapse(b,dt):
+	if settled or room!=0: return
+	if b.age<0:
+		if player.position.x<740: return
+		b.age = 0
+		sound("break")
+	b.age += dt
+	var t = clampf((b.age-0.31)/0.42,0,1)
+	if not cfg.reduced: b.art.position.x = sin(b.age*64)*2.5*(1-t)
+	# If the player doubles back early, wait for a clear landing.
+	if player.position.x>b.at.x-14 and player.position.x<b.at.x+b.w+14 and player.position.y>b.body.position.y+16:
+		b.age -= dt
+		return
+	for i in supports.size():
+		supports[i].rotation = (1 if i==0 else -1)*1.48*smoothstep(0,0.93,t)
+	b.body.position = b.at+Vector2(0,196*t*t)
+	if t>=1:
+		settled = true
+		sound("slab")
+		for x in [9,330]: decor.burst(b.at+Vector2(x,268),Color("deb980"),8)
+		if not flags.has("folio"): tell("roof","برگرد روی سقف! نزدیک اوجِ پرش، دوباره بپر تا برسی به اون کاغذ.",8)
 
 func tick_blocks(dt):
 	for b in blocks:
+		if b.kind=="slab":
+			collapse(b,dt)
+			continue
 		if b.kind=="lift":
 			if room!=b.room: continue
 			b.age += dt
@@ -266,6 +337,7 @@ func _process(dt):
 	clock += dt
 	for b in birds: b.player.speed_scale = 0 if cfg.reduced else 1
 	if story.scene!="":
+		story.tick(self,dt)
 		player.motion.act(story.LINES[story.scene][story.line][0],"wonder",2 if cfg.reduced else story.presentation.line_time)
 		player.queue_redraw()
 	sky.queue_redraw()
@@ -297,9 +369,13 @@ func _physics_process(dt):
 		return
 	elapsed += dt
 	help_time -= dt
-	if Input.is_action_just_pressed("hint"): help_time = 5
+	notice_time -= dt
+	if Input.is_action_just_pressed("hint"):
+		help_time = 6
+		notice_time = 0
 	tick_blocks(dt)
 	spring_timer = maxf(0,spring_timer-dt)
+	var old_center = player.position-Vector2(0,8)
 	player.move(dt)
 	var o = origins[room]
 	player.position.x = clampf(player.position.x,o.x+16,o.x+1255)
@@ -320,27 +396,65 @@ func _physics_process(dt):
 		player.bounce()
 	for f in feathers:
 		f.cool = maxf(0,f.cool-dt)
-		if f.cool<=0 and not player.charged and f.at.distance_to(p-Vector2(0,8))<47:
-			f.cool = 1.35
-			player.charged = true
-			decor.burst(f.at,Color("bffff6"))
-			sound("feather")
-	var key = "lily"+str(room)
-	if flowers.has(room) and not flags.has(key) and flowers[room].distance_to(p+Vector2(0,13))<42:
+		if f.cool<=0 and player.charges<player.capacity:
+			var closest = Geometry2D.get_closest_point_to_segment(f.at,old_center,p-Vector2(0,8))
+			if f.at.distance_to(closest)<76:
+				f.cool = 1.15
+				player.charges = player.capacity
+				decor.burst(f.at,Color("bffff6"))
+				sound("feather")
+	var key = "plume"+str(room)
+	if plumes.has(room) and not flags.has(key) and plumes[room].distance_to(p+Vector2(0,8))<71:
 		flags[key] = true
-		decor.burst(flowers[room]-Vector2(0,25),Color("ff8151"))
-		sound("flower")
+		decor.burst(plumes[room]-Vector2(0,25),Color("ffbf51"))
+		sound("wing")
+		if collected()==plumes.size():
+			player.capacity = 2
+			player.charges = 2
+			tell(key,"هر سه پَر رو پیدا کردی! حالا توی هوا دو بار پشت سر هم دش بزن.",7)
+		else: tell(key,"پَرِ سیمرغه! هر سه تا رو پیدا کنی، می‌تونی دو بار پشت سر هم دش بزنی.",6)
 		record()
+	var local = p-o
+	if room==0 and settled and not flags.has("folio") and local.distance_to(Routes.PAGE-Vector2(0,28))<50:
+		flags.folio = true
+		page_index = 1
+		sound("paper")
+		tell("folio","یه برگ از کهن‌نامه! توی دفتر سفر بخونش.   "+("B" if pad else "Tab"),8)
+		record()
+	if room==0 and not settled and local.x>220 and local.x<320:
+		tell("flag","اون پرچم‌ها رو دیدی؟ اگه بیفتی، از آخرین پرچم راه می‌افتی.")
+	if room==0 and settled and local.x>740 and local.x<835 and notice_time<=0:
+		tell("jump","برای پریدن از شکاف، "+("A" if pad else "Space")+" رو نگه دار.")
+	if room==1 and local.x>490 and local.y<248:
+		tell("dash","از لبه بپر و با "+("X" if pad else "Shift")+" به راست دش بزن. بعد از شکاف برو پایین.",8)
+	if room==2 and local.x>430 and local.x<610:
+		tell("vines","پیچک‌های خاردار از سقف آویزونن. از زیرشون رد شو.")
 	if not player.is_on_floor(): return
+	if room==2 and not flags.has("garden") and local.x>=176:
+		page_index = 2
+		story.start("garden")
+		return
+	if room==3 and local.x>500 and local.x<626:
+		tell("under","تهِ این سکو، بذار یه کم بیفتی. بعد به راست دش بزن.")
+	if room==5 and not flags.has("wind"):
+		story.start("wind")
+		return
+	if room==6 and local.x>690 and local.x<792 and notice_time<=0:
+		tell("rail","وقتی از لبه افتادی، زیر پیچک‌ها به راست دش بزن.")
+	if room==8 and not flags.has("stone"):
+		story.start("stone")
+		return
 	if room==starts.size()-1:
 		if p.x>=finish.x and p.y<finish.y:
-			story.start("home")
+			story.start("sam")
+			record()
 			music.play_track("cutscene")
 	elif p.x>=o.x+1174:
 		crossing = player.position
 		previous = camera.position
 		room += 1
-		help_time = 5.2
+		notice_time = 0
+		help_time = 7
 		passage = 0.38
 		if cfg.reduced: restore()
 		sound("return")

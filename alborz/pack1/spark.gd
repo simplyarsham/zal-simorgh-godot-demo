@@ -10,7 +10,8 @@ var motion = preload("zal_motion.gd").new()
 var facing = 1
 var reduced = false
 var air = true
-var charged = true
+var capacity = 1
+var charges = 1
 var gripping = false
 var sliding = false
 var grip = GRIP
@@ -62,7 +63,7 @@ func reset(at):
 	queue_redraw()
 
 func refresh():
-	charged = true
+	charges = capacity
 	air = true
 	grip = GRIP
 
@@ -105,9 +106,9 @@ func move(dt):
 		dash_buffer = 0.105
 		var aim = Input.get_vector("west","east","north","south")
 		direction = Vector2(facing,0) if aim.length()<0.3 else Vector2.from_angle(snappedf(aim.angle(),PI/4))
-	if dash_buffer>0 and charged and dash<=0:
+	if dash_buffer>0 and charges>0 and dash<=0:
 		dash_buffer = 0
-		charged = false
+		charges -= 1
 		dash = BURST
 		lock = 0
 		if absf(direction.x)>0.1: facing = sign(direction.x)

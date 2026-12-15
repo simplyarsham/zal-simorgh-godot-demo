@@ -1,17 +1,17 @@
-# The climb to the nest
+# Still Here
 
-Use [the quickstart](../README.md) for controls. The on-screen guide and story are in Persian. The playtest uses `user://ascent_trial.cfg`. Starting the project normally uses `user://alborz_ascent.cfg`.
+Open [the quickstart](../README.md) for controls. The Farsi playtest uses `user://cedar_trial.cfg`. Starting the project normally uses `user://alborz_cedar.cfg`. Earlier ascent saves are kept separately.
 
 ## Route
 
-1. Try holding jump, then releasing early. Look for a tulip on the third ledge.
-2. Use the second jump near the apex to gain height.
-3. Dash between the thorns. Land to recharge before climbing to the second tulip.
-4. Jump twice toward the tall rock, grab its face and climb. Grip is limited. The color of Zal's pose warms as he tires. Drop under the overhang.
-5. Move quickly across cracked stone. For the upper tulip, jump twice from the first cracked rock, dash up and steer toward the vine ledge.
-6. Step onto the golden spring. Dash through the turquoise feather and use the fresh dash to pass below the low roof.
-7. Ride the moving platform up and jump for the fourth tulip.
-8. Chain dashes between feathers. Save the second jump for the stretch after the first feather.
-9. Leave the falling rock quickly. Take the last tulip, cross over the spiked column and land beside Simorgh.
+1. Walk beyond the ruined shelter and wait for the slab to fall. Double back, jump onto it, then jump twice to reach the illuminated leaf. The right-hand crossing stays open.
+2. Jump to the second stone, grab the wall and climb. Jump and dash to the other bridge support. Drop down and walk under the overhang.
+3. Approach the white narcissus. Open the book with Tab, turn pages with the arrows and press Space for the reading. Clear the red beds to reach the first gold feather.
+4. Climb the garden terrace. Fall a short distance before dashing below the vines.
+5. The cracked pillars give way. Reach the optional upper feather by jumping twice and dashing upward from the first cracked pillar.
+6. Step onto the spring, dash through the wind and dash again under the briars.
+7. Ride the lift. The third golden feather unlocks two dashes between landings if you have the other two. Walk off the right edge, then dash under the hanging vines.
+8. Chain the wind curls or stop on the stone in the middle.
+9. Leave the crumbling ledge quickly. Cross to the campfire. Sam waits on the far side.
 
-A room restarts in under half a second on a hit. Tulips stay collected across retries. The settings menu includes reduced motion and automatic hints.
+E advances, Left goes back a line and Esc skips a conversation. At the closed door in Sistan, press E twice and wait for an answer. The final book is available from the completion menu. The keepsake feather is given to everyone.
