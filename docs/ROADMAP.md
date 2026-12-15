@@ -4,7 +4,9 @@
 
 ## Prototype scope
 
-Build a nine level, playable story prototype with a 30 minute maximum design target. Include the tutorial in Simorgh’s Nest, level one. Make the core route about 25 minutes and keep optional scenes brief so a first session stays around or under 30 minutes. Test real first playthroughs. Player pace varies, so this is a target rather than a guaranteed time limit.
+The jam prototype covers nine levels in at most 30 minutes, including the opening and ending. Simorgh’s Nest is level one and contains the tutorial. Use the [25-minute route and five-minute allowance](LEVEL_DESIGN.md#prototype-pacing) for playtest planning. Cap asset and level design production at [three shared packs](art/VISUAL_DIRECTION_AND_INVENTORY.md#asset-priorities). Current art production remains scoped to The First Nest and reusable foundations.
+
+Plan around three working days, one developer directing Codex, ready access to the existing artwork and a short review window with Persian readers and new players. No assumed overnight production, extra staff or proven model throughput. Effort ratings compare work within this project. They are estimates. The first exported crossing will show whether nine playable sections can be completed in time. Keep optional scenes brief and test real first playthroughs; 30 minutes is a design target, not a guaranteed time limit.
 
 Limit environment and design production to three packs. Reuse the same base terrain, Zal and Simorgh rigs, UI, checkpoint, puzzle, hazard and interaction components. Use composition, lighting and a few signature props to distinguish the nine levels. Do not make nine separate art libraries.
 
@@ -28,6 +30,7 @@ Treat these as three shared packs, not hard limits on small variations. Any prop
 - Confirm Godot 4.8, acquire matching Windows export templates and verify a standalone Windows launch.
 - Record baseline route and recovery test results without changing the existing source.
 - Establish shared project conventions for three packs and level data.
+- Play through [the full Nest tutorial](LEVEL_DESIGN.md#1-first-nest) before extending the route. Check every action, safe recovery and the lantern save. Reuse these controls throughout levels 2–9.
 - Build the nest, forest and cliff route using the first pack. Complete the first connected transition and one checkpoint resume.
 - Keep an unchanged working build and capture for rollback.
 

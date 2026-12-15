@@ -2,6 +2,10 @@
 
 > The creative reference is the creator’s Persian [full narrative and design document](NARRATIVE_FA.md). This document summarizes the decisions and gives the production team a shared design frame. Detailed section plans are in [LEVEL_DESIGN.md](LEVEL_DESIGN.md), implementation choices in [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), and priorities in [ROADMAP.md](ROADMAP.md).
 
+## Jam prototype
+
+The prototype has **nine playable levels**, a **30-minute maximum** for a typical first playthrough including story and ending, and **at most three shared art and design packs**. Use the [level budgets](LEVEL_DESIGN.md#prototype-pacing) when selecting scenes from the full Persian narrative. The opening, return and Sistan illustration fit inside the nine levels. The time limit guides editing and playtesting. Players control reading speed.
+
 ## Purpose
 
 Create a story driven 2D platform adventure for children roughly 8 to 12, with a world that older players can enjoy. Players control Zal from infancy through his life in the Alborz mountains, discover the Shahnameh and Iranian culture through play, and reach a meeting with the father who abandoned him.
@@ -36,14 +40,16 @@ The full Persian dialogue, scenes, cast and educational notes are preserved in [
 
 - Move and explore at a readable pace.
 - Jump with variable height. Learn double and wall jumps through safe demonstrations and recoverable practice.
-- Glide and dash where the design teaches them. Wind can extend horizontal reach, with visible and predictable direction.
+- Glide and dash from the First Nest onward. Wind can extend horizontal reach, with visible and predictable direction.
 - Observe animal and enemy patterns. Wait, take another path or use a forgiving defensive move.
 - Interact with objects, characters, water, light, wind and cultural discoveries.
 - Read optional entries, replay important conversations and continue from the last checkpoint after reopening.
 
-Introduce one movement idea at a time. Show it safely, let the player experiment, offer a simple challenge, add a variation, then combine familiar skills. Do not put an unfamiliar move on a mandatory blind jump.
+Teach every prototype action during [Sepidak’s nest repair](LEVEL_DESIGN.md#1-first-nest). Give the player one reason to try each action before combining moves. Keep all abilities available from the start. Levels 2–9 vary the terrain, timing and story consequences using the same controls. Where the full Persian story introduces a skill later, use that scene to show Zal growing more confident.
 
 ## Combat and danger
+
+The Pack 1 playtest gives Zal three hearts. Contact with an active hazard costs one heart and gives 1.4 seconds of protection. Falls and water cost one heart and return Zal to the checkpoint. A newly lit lantern or losing the last heart restores full health. Retries keep discoveries and activated mechanisms.
 
 Exploration and environmental action lead. Limited combat appears only when it serves character or place. Wildlife should have understandable goals and telegraphs. The player can wait, climb around a threat or defend at a forgiving moment. Combat never blocks the story or measures whether Zal deserves acceptance.
 

@@ -1,37 +1,38 @@
-# Zal & Simorgh — Godot demo
+# Zal & Simorgh — Still Here
 
-A short, playable 2D platform-action demo based on the Shahnameh stories of Zal and the Simorgh. The game is presented in Persian and includes a small story, movement lessons, combat encounters, and editable character and environment assets.
+Follow the child Zal from the nest on Alborz to his first meeting with Sam. The Persian story unfolds over nine checkpoint rooms and an interactive ending in Sistan. Read [the story and sources](docs/STILL_HERE.md) or [the Farsi script](docs/Still-Here.html). The HTML script can be opened locally in a browser.
 
-## Play the game
+## Play
 
-1. Install [Godot 4.8](https://godotengine.org/download/).
-2. In Godot, import and open [`alborz/project.godot`](alborz/project.godot).
-3. Press **F5** to run the demo.
+Open `alborz/project.godot` in [Godot 4.8](https://godotengine.org/download/), allow the first asset import to finish and press **F5**. On Windows, `Play First Nest.cmd` opens the climb directly with its own checkpoint save. `Play Quiet Canopy.cmd` opens the main menu with the normal save.
 
-On Windows, `Play Quiet Canopy.cmd` can launch the project when Godot 4.8 is installed beside this folder or `godot.exe` is on your `PATH`. Otherwise, open the project from Godot's Project Manager.
+| Keyboard | Action |
+|---|---|
+| WASD or arrows | Move and aim |
+| Space or C | Hold for a higher jump, press again in the air for a second jump |
+| Shift or X | Dash in eight directions. Land or pass through a turquoise wind curl to recharge |
+| Hold Z or L against a wall | Grab, then use up or down to climb. Jump to push away. Rest on a ledge to recover grip |
+| E, Enter or Space | Advance dialogue. Left revisits the previous line and Esc skips |
+| Q / R | Show the current hint / retry the room |
+| Tab / Esc | Book / pause. Use left and right to turn pages, Space to reveal a reading |
 
-### Controls
+## Verify
 
-- **A / D** or **Left / Right**: move
-- **Space**, **W**, or **Up**: jump; jump again after learning the ability
-- **X**: feather dash after it is taught
-- **Esc**: pause and return to the game
-- **Tab**: Shahnameh storybook
-- Combat controls appear in the in-game tutorial
+Run from `alborz/` using the Godot 4.8 command line.
 
-See [`alborz/START_HERE.md`](alborz/START_HERE.md) for the full Persian player guide and [`alborz/LEVEL_DESIGN.md`](alborz/LEVEL_DESIGN.md) for the route and mechanics.
+```sh
+godot --headless --import
+godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/first_nest.gd
+godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/ridge.gd
+```
 
-## Project contents
+Add `-- --direct` to the first replay to skip the high feather and take the resting ledge with a single dash. By default it checks all three feathers, the manuscript, the seven journal entries and the door interaction. The second test checks movement, retries, pickups and checkpoint state. Both use an in-memory save.
 
-- `alborz/` — Godot project, game scenes, scripts, fonts, and runtime art
-- `studio/` — source art sheets and scripts used to slice/export character assets
-- `painted_proofs/` — source paintings for environment art
-- `play_alborz.html` — browser prototype
-- `room*.png`, `fight*.png`, and `summit*.png` — gameplay and showcase captures
-- `alborz_source.zip` — source archive
+## Project map
 
-The `.godot/` editor cache is intentionally excluded from Git; Godot regenerates it when a teammate imports the project.
+- [Route and playtest notes](alborz/START_HERE.md)
+- [Room geometry and hints](alborz/pack1/routes.gd), [movement](alborz/pack1/spark.gd) and [game flow](alborz/pack1/journey.gd)
+- [Painting prompts](studio/ascent_art.md) and [sound generator](studio/ascent_sounds.mjs)
+- [Developer handoff](DEVELOPER_HANDOFF.md) and [contributing](CONTRIBUTING.md)
 
-## Contribute
-
-Fork the repository, make a branch for your change, then open a pull request. See [`CONTRIBUTING.md`](CONTRIBUTING.md). The repository is public, so anyone can view and fork it. Direct push access is reserved for collaborators the owner adds in GitHub settings.
+The longer story plans in `docs/` and older art reviews are background material for future work.

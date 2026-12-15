@@ -1,0 +1,586 @@
+{
+	"actors": {
+		"sepidak": {
+			"cues": [
+				{
+					"columns": 4,
+					"duration": 4.4,
+					"files": [
+						"sepidak/idle_00.webp",
+						"sepidak/idle_01.webp",
+						"sepidak/idle_02.webp",
+						"sepidak/idle_03.webp",
+						"sepidak/idle_04.webp",
+						"sepidak/idle_05.webp",
+						"sepidak/idle_06.webp"
+					],
+					"frames": 132,
+					"looped": true,
+					"name": "idle",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.13,
+					"files": [
+						"sepidak/walk_00.webp",
+						"sepidak/walk_01.webp"
+					],
+					"frames": 34,
+					"looped": true,
+					"name": "walk",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.97,
+					"files": [
+						"sepidak/hop_00.webp",
+						"sepidak/hop_01.webp"
+					],
+					"frames": 29,
+					"looped": false,
+					"name": "hop",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.8,
+					"files": [
+						"sepidak/flap_00.webp",
+						"sepidak/flap_01.webp"
+					],
+					"frames": 24,
+					"looped": true,
+					"name": "flap",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.97,
+					"files": [
+						"sepidak/short_flight_00.webp",
+						"sepidak/short_flight_01.webp"
+					],
+					"frames": 29,
+					"looped": true,
+					"name": "short_flight",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.87,
+					"files": [
+						"sepidak/land_00.webp",
+						"sepidak/land_01.webp"
+					],
+					"frames": 26,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.9,
+					"files": [
+						"sepidak/speak_00.webp",
+						"sepidak/speak_01.webp",
+						"sepidak/speak_02.webp"
+					],
+					"frames": 57,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.5,
+					"files": [
+						"sepidak/playful_00.webp",
+						"sepidak/playful_01.webp",
+						"sepidak/playful_02.webp"
+					],
+					"frames": 45,
+					"looped": false,
+					"name": "playful",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.73,
+					"files": [
+						"sepidak/curious_00.webp",
+						"sepidak/curious_01.webp",
+						"sepidak/curious_02.webp"
+					],
+					"frames": 52,
+					"looped": false,
+					"name": "curious",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				}
+			]
+		},
+		"simorgh": {
+			"cues": [
+				{
+					"columns": 4,
+					"duration": 6.4,
+					"files": [
+						"simorgh/breathing_00.webp",
+						"simorgh/breathing_01.webp",
+						"simorgh/breathing_02.webp",
+						"simorgh/breathing_03.webp",
+						"simorgh/breathing_04.webp",
+						"simorgh/breathing_05.webp",
+						"simorgh/breathing_06.webp",
+						"simorgh/breathing_07.webp",
+						"simorgh/breathing_08.webp",
+						"simorgh/breathing_09.webp"
+					],
+					"frames": 192,
+					"looped": true,
+					"name": "breathing",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.47,
+					"files": [
+						"simorgh/look_00.webp",
+						"simorgh/look_01.webp",
+						"simorgh/look_02.webp"
+					],
+					"frames": 44,
+					"looped": false,
+					"name": "look",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.67,
+					"files": [
+						"simorgh/wing_display_00.webp",
+						"simorgh/wing_display_01.webp",
+						"simorgh/wing_display_02.webp"
+					],
+					"frames": 50,
+					"looped": false,
+					"name": "wing_display",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.97,
+					"files": [
+						"simorgh/takeoff_00.webp",
+						"simorgh/takeoff_01.webp"
+					],
+					"frames": 29,
+					"looped": false,
+					"name": "takeoff",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.07,
+					"files": [
+						"simorgh/flight_00.webp",
+						"simorgh/flight_01.webp"
+					],
+					"frames": 32,
+					"looped": true,
+					"name": "flight",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.03,
+					"files": [
+						"simorgh/land_00.webp",
+						"simorgh/land_01.webp"
+					],
+					"frames": 31,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 3.6,
+					"files": [
+						"simorgh/speak_00.webp",
+						"simorgh/speak_01.webp",
+						"simorgh/speak_02.webp",
+						"simorgh/speak_03.webp",
+						"simorgh/speak_04.webp",
+						"simorgh/speak_05.webp"
+					],
+					"frames": 108,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 4.4,
+					"files": [
+						"simorgh/listen_00.webp",
+						"simorgh/listen_01.webp",
+						"simorgh/listen_02.webp",
+						"simorgh/listen_03.webp",
+						"simorgh/listen_04.webp",
+						"simorgh/listen_05.webp",
+						"simorgh/listen_06.webp"
+					],
+					"frames": 132,
+					"looped": true,
+					"name": "listen",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 2.27,
+					"files": [
+						"simorgh/affection_00.webp",
+						"simorgh/affection_01.webp",
+						"simorgh/affection_02.webp",
+						"simorgh/affection_03.webp"
+					],
+					"frames": 68,
+					"looped": false,
+					"name": "affection",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 7.4,
+					"files": [
+						"simorgh/idle_00.webp",
+						"simorgh/idle_01.webp",
+						"simorgh/idle_02.webp",
+						"simorgh/idle_03.webp",
+						"simorgh/idle_04.webp",
+						"simorgh/idle_05.webp",
+						"simorgh/idle_06.webp",
+						"simorgh/idle_07.webp",
+						"simorgh/idle_08.webp",
+						"simorgh/idle_09.webp",
+						"simorgh/idle_10.webp",
+						"simorgh/idle_11.webp"
+					],
+					"frames": 222,
+					"looped": true,
+					"name": "idle",
+					"origin": "Inherited",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 4.8,
+					"files": [
+						"simorgh/greeting_00.webp",
+						"simorgh/greeting_01.webp",
+						"simorgh/greeting_02.webp",
+						"simorgh/greeting_03.webp",
+						"simorgh/greeting_04.webp",
+						"simorgh/greeting_05.webp",
+						"simorgh/greeting_06.webp",
+						"simorgh/greeting_07.webp"
+					],
+					"frames": 144,
+					"looped": true,
+					"name": "greeting",
+					"origin": "Inherited",
+					"pageSize": 20,
+					"rows": 5
+				}
+			]
+		},
+		"zal": {
+			"cues": [
+				{
+					"columns": 4,
+					"duration": 6.0,
+					"files": [
+						"zal/breathing_00.webp",
+						"zal/breathing_01.webp",
+						"zal/breathing_02.webp",
+						"zal/breathing_03.webp",
+						"zal/breathing_04.webp",
+						"zal/breathing_05.webp",
+						"zal/breathing_06.webp",
+						"zal/breathing_07.webp",
+						"zal/breathing_08.webp"
+					],
+					"frames": 180,
+					"looped": true,
+					"name": "breathing",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.5,
+					"files": [
+						"zal/walk_00.webp",
+						"zal/walk_01.webp",
+						"zal/walk_02.webp"
+					],
+					"frames": 45,
+					"looped": true,
+					"name": "walk",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.4,
+					"files": [
+						"zal/run_00.webp",
+						"zal/run_01.webp",
+						"zal/run_02.webp"
+					],
+					"frames": 42,
+					"looped": true,
+					"name": "run",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.57,
+					"files": [
+						"zal/jump_anticipation_00.webp"
+					],
+					"frames": 17,
+					"looped": false,
+					"name": "jump_anticipation",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.73,
+					"files": [
+						"zal/jump_ascent_00.webp",
+						"zal/jump_ascent_01.webp"
+					],
+					"frames": 22,
+					"looped": false,
+					"name": "jump_ascent",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.9,
+					"files": [
+						"zal/fall_00.webp",
+						"zal/fall_01.webp"
+					],
+					"frames": 27,
+					"looped": true,
+					"name": "fall",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.67,
+					"files": [
+						"zal/land_00.webp"
+					],
+					"frames": 20,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.2,
+					"files": [
+						"zal/interact_00.webp",
+						"zal/interact_01.webp"
+					],
+					"frames": 36,
+					"looped": false,
+					"name": "interact",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 2.7,
+					"files": [
+						"zal/speak_00.webp",
+						"zal/speak_01.webp",
+						"zal/speak_02.webp",
+						"zal/speak_03.webp",
+						"zal/speak_04.webp"
+					],
+					"frames": 81,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 4.8,
+					"files": [
+						"zal/listen_00.webp",
+						"zal/listen_01.webp",
+						"zal/listen_02.webp",
+						"zal/listen_03.webp",
+						"zal/listen_04.webp",
+						"zal/listen_05.webp",
+						"zal/listen_06.webp",
+						"zal/listen_07.webp"
+					],
+					"frames": 144,
+					"looped": true,
+					"name": "listen",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.43,
+					"files": [
+						"zal/happy_00.webp",
+						"zal/happy_01.webp",
+						"zal/happy_02.webp"
+					],
+					"frames": 43,
+					"looped": false,
+					"name": "happy",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.67,
+					"files": [
+						"zal/curious_00.webp",
+						"zal/curious_01.webp",
+						"zal/curious_02.webp"
+					],
+					"frames": 50,
+					"looped": false,
+					"name": "curious",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 3.0,
+					"files": [
+						"zal/concerned_00.webp",
+						"zal/concerned_01.webp",
+						"zal/concerned_02.webp",
+						"zal/concerned_03.webp",
+						"zal/concerned_04.webp"
+					],
+					"frames": 90,
+					"looped": true,
+					"name": "concerned",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 6.3,
+					"files": [
+						"zal/idle_00.webp",
+						"zal/idle_01.webp",
+						"zal/idle_02.webp",
+						"zal/idle_03.webp",
+						"zal/idle_04.webp",
+						"zal/idle_05.webp",
+						"zal/idle_06.webp",
+						"zal/idle_07.webp",
+						"zal/idle_08.webp",
+						"zal/idle_09.webp"
+					],
+					"frames": 189,
+					"looped": true,
+					"name": "idle",
+					"origin": "Inherited",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.23,
+					"files": [
+						"zal/jump_00.webp",
+						"zal/jump_01.webp"
+					],
+					"frames": 37,
+					"looped": false,
+					"name": "jump",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				}
+			]
+		}
+	},
+	"cell": {
+		"height": 720,
+		"width": 960
+	},
+	"columns": 4,
+	"fps": 30
+}

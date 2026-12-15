@@ -87,6 +87,7 @@ Run the baseline commands from [the level design notes](https://github.com/simpl
 - Preserve the local older animation prototype. Start from the pinned GitHub source in an isolated checkout.
 - Continue after closing at the last lantern. Save discoveries as they happen without moving the spawn. Persist acquired skills, keepsakes, conversations, lasting puzzle changes, feather and ending state. Restore hazards and transient states safely.
 - Keep all nine short levels playable within a 30 minute prototype target. Simorgh’s Nest contains the tutorial. Branches rejoin locally before the forward exit.
+- The legacy controller gates the air jump, wall slide, wall jump and dash by chapter. For the prototype, enable all four on the first spawn and retain them after landing, retry, transition and Continue. Keep normal airborne use limits. Match dash readiness cues to the actual charge. Save tutorial hints separately from ability availability.
 - Limit environment and design production to three shared packs at most. Reuse base geometry, characters, encounter patterns, props and interface.
 - Every main story scene is reachable without optional rewards or combat.
 - Do not overwrite approved hand edits through asset regeneration.

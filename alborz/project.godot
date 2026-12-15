@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Quiet Canopy — Zal & Simorgh"
-run/main_scene="res://garden_demo.tscn"
+run/main_scene="res://pack1/journey.tscn"
 config/features=PackedStringArray("4.8")
 run/max_fps=60
 

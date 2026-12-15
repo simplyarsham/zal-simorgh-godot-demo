@@ -1,29 +1,17 @@
-# زال و سیمرغ | راهنمای نمایش
+# Still Here
 
-در پوشهٔ shgame روی Play Quiet Canopy.cmd دو بار کلیک کنید. این راه‌انداز از نسخهٔ گودوت ۴٫۸ در پوشهٔ Downloads استفاده می‌کند. در خود گودوت project.godot را باز کنید و F5 را بزنید. برای بازی در پنجرهٔ ویرایشگر گزینهٔ Input را بالای تصویر انتخاب کنید.
+Open [the quickstart](../README.md) for controls. The Farsi playtest uses `user://cedar_trial.cfg`. Starting the project normally uses `user://alborz_cedar.cfg`. Earlier ascent saves are kept separately.
 
-- ورود یا کلیک برای شروع داستان، F در نخستین صفحه برای رفتن به نبرد
-- F11 برای تمام‌صفحه، Esc برای درنگ، R برای برگشت به فانوس یا تکرار نبرد
-- Tab بیرون از نبرد برای خواندن دفتر شاهنامه و پرسش‌های هر بخش
-- حرکت با جهت‌ها یا A و D، پرش با فاصله، نگه داشتن فاصله برای فرود آرام
+## Route
 
-## مسیر
+1. Walk beyond the ruined shelter and wait for the slab to fall. Double back, jump onto it, then jump twice to reach the illuminated leaf. The right-hand crossing stays open.
+2. Jump to the second stone, grab the wall and climb. Jump and dash to the other bridge support. Drop down and walk under the overhang.
+3. Approach the white narcissus. Open the book with Tab, turn pages with the arrows and press Space for the reading. Clear the red beds to reach the first gold feather.
+4. Climb the garden terrace. Fall a short distance before dashing below the vines.
+5. The cracked pillars give way. Reach the optional upper feather by jumping twice and dashing upward from the first cracked pillar.
+6. Step onto the spring, dash through the wind and dash again under the briars.
+7. Ride the lift. The third golden feather unlocks two dashes between landings if you have the other two. Walk off the right edge, then dash under the hanging vines.
+8. Chain the wind curls or stop on the stone in the middle.
+9. Leave the crumbling ledge quickly. Cross to the campfire. Sam waits on the far side.
 
-۱. از آشیانه به راست بروید. از روی سکوها بپرید و فانوس را روشن کنید. دروازهٔ طلایی شما را به نبرد می‌برد. پرهای طلایی در مسیرهای فرعی‌اند و در نبردهای پیش رو جان بیشتری می‌دهند.
-
-۲. به پر روشن سیمرغ برسید. نزدیک اوج پرش، فاصله را رها کنید و دوباره بزنید.
-
-۳. به دیوار بپرید و فاصله را دوباره بزنید تا از آن جدا شوید. به سمت دیوار برگردید و با پرش دوم روی لبه فرود بیایید. وقتی اکوان شما را بلند کرد، کلید جهت مخالف مقصد را بزنید.
-
-۴. در هوا جهت و X را بزنید. با گذر از لوزی سبز می‌توانید یک بار دیگر جهش کنید. از روی آتش بپرید.
-
-۵. کنار آتشدان E را بزنید تا سیمرغ را فرا بخوانید.
-
-## نبردهای رؤیایی
-
-- J را کوتاه بزنید و رها کنید. سه ضربهٔ پی‌درپی با بال زرین بزنید یا J را نگه دارید و رها کنید تا هلال نور پرواز کند.
-- جهت بالا با J برای اوج گرفتن و جهت پایین با J در هوا برای فرود کوبنده است.
-- K برای غلت و L برای دفع ضربه درست پیش از برخورد است.
-- پس از پیروزی با ۱ یا ۲ یا با کلیک یادگار انتخاب کنید. I توان ویژهٔ نخستین یادگار را فعال می‌کند.
-
-پیش از نمایش، دفتر شاهنامه را با Tab باز کنید. از بچه‌ها بپرسید چرا زال دلش نمی‌خواست آشیانه را ترک کند و کدام رویدادها ساختهٔ بازی‌اند.
+E advances, Left goes back a line and Esc skips a conversation. At the closed door in Sistan, press E twice and wait for an answer. The final book is available from the completion menu. The keepsake feather is given to everyone.

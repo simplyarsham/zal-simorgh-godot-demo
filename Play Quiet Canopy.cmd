@@ -2,6 +2,7 @@
 setlocal
 set "PROJECT_DIR=%~dp0alborz"
 set "GODOT_EXE=%GODOT_PATH%"
+if not defined GODOT_EXE if exist "%USERPROFILE%\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe" set "GODOT_EXE=%USERPROFILE%\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe"
 
 if not defined GODOT_EXE if exist "%~dp0..\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe" set "GODOT_EXE=%~dp0..\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe"
 if not defined GODOT_EXE (
@@ -22,4 +23,10 @@ if not exist "%PROJECT_DIR%\project.godot" (
     exit /b 1
 )
 
-start "" "%GODOT_EXE%" --path "%PROJECT_DIR%"
+if /i "%~1"=="nest" (
+    start "" "%GODOT_EXE%" --path "%PROJECT_DIR%" -- --nest-test
+) else if /i "%~1"=="ridge" (
+    start "" "%GODOT_EXE%" --path "%PROJECT_DIR%" -- --ridge-test
+) else (
+    start "" "%GODOT_EXE%" --path "%PROJECT_DIR%"
+)

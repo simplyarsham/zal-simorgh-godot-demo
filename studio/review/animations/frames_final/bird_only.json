@@ -1,0 +1,141 @@
+{
+	"actors": {
+		"sepidak": {
+			"cues": [
+				{
+					"columns": 4,
+					"duration": 2.2,
+					"files": [
+						"sepidak/idle_00.webp",
+						"sepidak/idle_01.webp",
+						"sepidak/idle_02.webp",
+						"sepidak/idle_03.webp"
+					],
+					"frames": 66,
+					"looped": true,
+					"name": "idle",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.56,
+					"files": [
+						"sepidak/walk_00.webp"
+					],
+					"frames": 17,
+					"looped": true,
+					"name": "walk",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.966666666666667,
+					"files": [
+						"sepidak/hop_00.webp",
+						"sepidak/hop_01.webp"
+					],
+					"frames": 29,
+					"looped": false,
+					"name": "hop",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.4,
+					"files": [
+						"sepidak/flap_00.webp"
+					],
+					"frames": 12,
+					"looped": true,
+					"name": "flap",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 3
+				},
+				{
+					"columns": 4,
+					"duration": 0.48,
+					"files": [
+						"sepidak/short_flight_00.webp"
+					],
+					"frames": 15,
+					"looped": true,
+					"name": "short_flight",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 4
+				},
+				{
+					"columns": 4,
+					"duration": 0.866666666666667,
+					"files": [
+						"sepidak/land_00.webp",
+						"sepidak/land_01.webp"
+					],
+					"frames": 26,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 0.95,
+					"files": [
+						"sepidak/speak_00.webp",
+						"sepidak/speak_01.webp"
+					],
+					"frames": 29,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.5,
+					"files": [
+						"sepidak/playful_00.webp",
+						"sepidak/playful_01.webp",
+						"sepidak/playful_02.webp"
+					],
+					"frames": 45,
+					"looped": false,
+					"name": "playful",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				},
+				{
+					"columns": 4,
+					"duration": 1.73333333333333,
+					"files": [
+						"sepidak/curious_00.webp",
+						"sepidak/curious_01.webp",
+						"sepidak/curious_02.webp"
+					],
+					"frames": 52,
+					"looped": false,
+					"name": "curious",
+					"origin": "Nest cue",
+					"pageSize": 20,
+					"rows": 5
+				}
+			]
+		}
+	},
+	"cell": {
+		"height": 720,
+		"width": 960
+	},
+	"columns": 4,
+	"fps": 30
+}
