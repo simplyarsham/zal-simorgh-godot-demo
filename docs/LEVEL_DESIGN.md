@@ -52,6 +52,25 @@ Keep optional interactions concise and skippable, with at most one small keepsak
 
 These are three asset and design packs, not nine sets of unique art. Reuse Zal, Simorgh, Sepidak, shared interface, checkpoint lantern, dialogue framing, book entries, jump rules and interaction behavior throughout.
 
+## Pack 1 playtest notes
+
+The current Godot prototype uses the following route experiments. The chapter briefs below describe the narrative targets.
+
+| Area | Route choice | What to watch in the next playtest |
+|---|---|---|
+| Nest | A high glide over the gorge or lower stepping stones with a moving recovery platform | Can a first-time player see the lower landing before committing? |
+| Forest | A journal page above the arcade or a pomegranate between the hazards below | Can players spot the reward and anticipate which threats they will face? |
+| Cliffs | A crystal-assisted jump above the ridge or a sheltered lift past the rolling stones | Can players read the lift cycle and find the turn back at the last flag? |
+
+Pomegranates restore one missing heart and count toward the mission total even at full health. Holding up or down on the ground lets the player inspect a landing. The compass points to intermediate footholds at switchbacks. A scripted finish checks reachability. Compare human route choices, first falls and missed dialogue before tuning difficulty again.
+
+### Design references
+
+- [Itay Keren on side-scrolling cameras](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) informed the camera window, directional lead and grounded look controls.
+- [Motion Twin on the art direction of Dead Cells](https://www.gamedeveloper.com/production/art-design-deep-dive-giving-back-colors-to-cryptic-worlds-in-i-dead-cells-i-) informed the contrast between the skyline, architecture, playable edges and interactive objects.
+- [The Celeste level design workshop](https://gdcvault.com/play/1024307/Level-Design-Workshop-Designing-Celeste) connects stage layouts to the story. Check that shortcuts preserve character encounters.
+- [Koichi Hayashida on Mario level design](https://www.gamedeveloper.com/design/the-secret-to-i-mario-i-level-design) informed how the cliffs introduce an ascent, repeat it, add a choice and bring the paths together.
+
 ## 1. First Nest
 
 **Pack 1.** A gust scatters three branches from Sepidak’s nest. Sepidak can fly after them but cannot weave them back in. Zal can. Keep the damaged nest visible from the upper path so the player always knows where to return.

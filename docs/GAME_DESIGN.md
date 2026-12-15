@@ -49,6 +49,8 @@ Teach every prototype action during [Sepidak’s nest repair](LEVEL_DESIGN.md#1-
 
 ## Combat and danger
 
+The Pack 1 playtest gives Zal three hearts. Contact with an active hazard costs one heart and gives 1.4 seconds of protection. Falls and water cost one heart and return Zal to the checkpoint. A newly lit lantern or losing the last heart restores full health. Retries keep discoveries and activated mechanisms.
+
 Exploration and environmental action lead. Limited combat appears only when it serves character or place. Wildlife should have understandable goals and telegraphs. The player can wait, climb around a threat or defend at a forgiving moment. Combat never blocks the story or measures whether Zal deserves acceptance.
 
 The Echo Demon is an invented figure that repeats other people’s judgments. The encounter is resolved by finding and illuminating the source of the echoes. The Dragon of the Passage is an original creature and an environmental hazard. Zal studies its breath timing and uses the terrain to pass. The player may help free its trapped tail or continue by the safe route. These encounters do not become conventional boss health bars.

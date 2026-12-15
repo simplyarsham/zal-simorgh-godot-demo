@@ -1,5 +1,11 @@
 # Visual direction and asset priorities
 
+## Pack 1 playtest direction
+
+Check each new asset in a gameplay screenshot alongside the approved cast, terrain and interface. Match the painted texture, light direction, scale and contrast of its surroundings. Give each object a reason to be there. Align visible surfaces with collisions and keep water inside its banks. In the forest, connect the aqueduct, lanterns and bridges through weathered turquoise tile, warm brass, timber and ivy. Reserve the strongest accents for hazards and interaction cues.
+
+Keep the in-world character shapes unanimated during movement testing. Use illustrated portraits in the Persian dialogue letterbox and tutorial prompts. The production milestones below describe the earlier character pilot.
+
 Approved visual direction for the nine-realm prototype. The current production package covers the First Nest character foundation and reusable character systems. Later realm entries describe planned needs and reuse opportunities; they are not assets already produced. Keep implementation in The First Nest until its complete visual pilot is reviewed.
 
 ## Phase 1B delivered for review
