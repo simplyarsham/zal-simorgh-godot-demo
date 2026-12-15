@@ -1,41 +1,38 @@
-# Zal & Simorgh — Godot prototype
+# Zal & Simorgh — The climb to the nest
 
-A Persian language platform adventure inspired by the Shahnameh story of Zal and Simorgh. This branch contains a complete, playable first mission, The Quiet Canopy, with a Celeste inspired emphasis on precise jumping, air control, dashes, wall jumps, readable hazards, and quick retries. The setting, characters, story, and painted art are original to this project.
+One Persian-language precision platforming level in nine connected rooms. Guide Zal back to Simorgh on the summit of Alborz. Each flag starts a new checkpoint. The five red mountain tulips are optional. A fall or spike hit restarts the current room. This build has no enemies or combat.
 
-## Play The Quiet Canopy
+## Play
 
-Install [Godot 4.8](https://godotengine.org/download/) and open `alborz/project.godot`, then press **F6** or **F5**. On Windows, double click `Play First Nest.cmd` to launch a fresh, separate playtest save. `Play Quiet Canopy.cmd` runs the usual game save. Godot regenerates its local import cache after opening the project.
+Open `alborz/project.godot` in [Godot 4.8](https://godotengine.org/download/), allow the first asset import to finish and press **F5**. On Windows, `Play First Nest.cmd` opens the climb directly with its own checkpoint save. `Play Quiet Canopy.cmd` opens the main menu with the normal save.
 
-| Input | Action |
+| Keyboard | Action |
 |---|---|
-| A / D or ← / → | Move |
-| Space, W, or ↑ | Jump, then double jump |
-| Hold Space while falling | Glide slowly |
-| Shift or X with a direction | Dash in eight directions |
-| L + direction at a wall | Grab and climb, then jump away |
-| J | Attack, operate wind mechanisms, or ring bells |
-| K | Dodge |
-| Hold L while facing an attack | Guard or parry |
-| H | Heal at a safe checkpoint with three breaths |
-| E | Interact, talk, or repeat the bell clue |
-| Q | Show a hint |
-| R | Retry at the latest lantern or local challenge start |
-| Tab | Open the journal |
-| Esc | Pause |
+| WASD or arrows | Move and aim |
+| Space or C | Hold for a higher jump, press again in the air for a second jump |
+| Shift or X | Dash in eight directions. Land or pass through a turquoise feather to recharge |
+| Hold Z or L against a wall | Grab, then use up or down to climb. Jump to push away. Rest on a ledge to recover grip |
+| E, Enter or Space | Advance dialogue. Left revisits the previous line and Esc skips |
+| Q / R | Show the current hint / retry the room |
+| Tab / Esc | Journal / pause |
 
-The mission includes three hearts, story dialogue, creature encounters, a water and wind puzzle, optional collapsing footholds, a bell sequence, and a hidden collectible. `alborz/START_HERE.md` has the in-game route explained in Persian. `alborz/LEVEL_DESIGN.md` and `docs/LEVEL_DESIGN.md` describe the route and design goals.
+## Verify
+
+Run from `alborz/` using the Godot 4.8 command line.
+
+```sh
+godot --headless --import
+godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/first_nest.gd
+godot --headless --audio-driver Dummy --fixed-fps 60 --script res://pack1/tests/ridge.gd
+```
+
+The first replay uses movement inputs through the entire climb and checks the ending and all five tulips. The second checks grip, hazards, retries and checkpoint state. Both use an in-memory save.
 
 ## Project map
 
-- `alborz/` is the Godot 4.8 project and runtime content.
-- `alborz/pack1/` contains the first mission, movement, creatures, terrain, story scenes, painted game sheets, music, and sound effects.
-- `alborz/pack1/tests/` contains replay scripts for the full mission and the movement, bells, traps, and recovery systems.
-- `studio/` contains original artwork prompts, music and sound source scripts, and animation review material.
-- `docs/` contains the game design, narrative, level plan, technical architecture, and asset handoff documents.
-- `painted_proofs/` and the archived `studio/review/` directories retain previous art and review work.
+- [Route and playtest notes](alborz/START_HERE.md)
+- [Room geometry and hints](alborz/pack1/routes.gd), [movement](alborz/pack1/spark.gd) and [game flow](alborz/pack1/journey.gd)
+- [Painting prompts](studio/ascent_art.md) and [sound generator](studio/ascent_sounds.mjs)
+- [Developer handoff](DEVELOPER_HANDOFF.md) and [contributing](CONTRIBUTING.md)
 
-The project is about 120 MB of source media. All runtime images and sound are committed alongside the project. Godot's `.godot/` cache and local save files are excluded from Git.
-
-## Team workflow
-
-Read [DEVELOPER_HANDOFF.md](DEVELOPER_HANDOFF.md) for branch setup and what this build includes. Follow [CONTRIBUTING.md](CONTRIBUTING.md) to create a task branch and open a pull request. Keep the nine level story within its three planned art packs. Ask for review before changing shared movement, input, and save behavior.
+The longer story plans in `docs/` and older art reviews are background material for future work.

@@ -1,81 +1,78 @@
 extends Node2D
-# Painted regions measured from the walkable lip. The collision origin is y=0.
-const HILLS = preload("foothills.png")
-const RUINS = preload("ruins.png")
-const ROCK = preload("ledge.png")
-const PILLAR = preload("crag.png")
-const LOG = preload("log.png")
-const FLOWERS = preload("res://art/world/flowers.png")
-const GRASS = preload("res://art/world/grass.png")
-var w: float
-var h: float
-var region: int
-var variant: int
-var moving: bool
+const RIDGE = preload("painted/ridgefaces.png")
+const LOWER = Rect2(21,27,581,554)
+const UPPER = Rect2(648,51,580,531)
+const BASE = Rect2(18,659,583,546)
+const LIFT = Rect2(631,809,619,261)
+var snow = false
+const ART = preload("painted/highland.png")
+const STONE = Rect2(42,24,348,349)
+const CRACK = Rect2(446,24,358,350)
+var width = 0.0
+var height = 0.0
+var kind = ""
 
-func build(rect:Rect2, chapter:int):
-	w = rect.size.x
-	h = rect.size.y
-	region = chapter
-	moving = get_parent() is AnimatableBody2D
-	variant = int(rect.position.x/21)
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	queue_redraw()
+# The flower ledge hangs from the forest canopy. Only the stone is solid.
+func vines():
+	for side in [-1,1]:
+		var root = Vector2(width/2+side*(width/2-4),height*0.4)
+		var prev = root
+		for i in range(1,38):
+			var p = root+Vector2(side*(sin(i*0.58)*3+i*0.24),-8*i)
+			draw_line(prev,p,Color("263a29"),4.0,true)
+			draw_line(prev+Vector2.RIGHT,p+Vector2.RIGHT,Color("ab9754"),1.2,true)
+			if i%3==0:
+				var tip = p+Vector2(side*(13 if i%2 else -12),10)
+				draw_colored_polygon([p,tip-Vector2(0,7),tip,p+Vector2(0,6)],Color("637733") if i%2 else Color("96a448"))
+				draw_line(p,tip,Color("c49f50"),1.0,true)
+			prev = p
 
 func _draw():
-	if h<=30 and not moving and region!=1:
-		var branch = region==0
-		if branch:
-			if w>330:
-				draw_texture_rect_region(RUINS,Rect2(-2,-6,w+4,65),Rect2(18,418,1490,180))
-				return
-		draw_texture_rect_region(HILLS,Rect2(-3,-16 if branch else -9,w+6,84 if branch else 74),Rect2(2,180,621,309) if branch else Rect2(633,200,621,273))
+	if kind=="lift":
+		draw_texture_rect_region(RIDGE,Rect2(-3,-5,width+6,64),LIFT)
 		return
-	if region==1 and h<=30:
-		var crop = clampf(w*3,400,1490)
-		draw_texture_rect_region(RUINS,Rect2(-2,-6,w+4,65),Rect2(768-crop/2,418,crop,180))
-		for x in [12,w-12]:
-			draw_texture_rect_region(RUINS,Rect2(x-6,-6,12,25),Rect2(226,421,31,76))
+	if kind=="shelf":
+		vines()
+		draw_texture_rect_region(ART,Rect2(-3,-height*0.18,width+6,height*1.18),STONE)
 		return
-	if h<=30:
-		draw_texture_rect_region(LOG,Rect2(-3,-4,w+6,44),Rect2(34,228,2112,310))
-		return
-	if region==1:
-		# Course the masonry from a common baseline, keeping the cap flush with the collider.
-		var parts = ceili(w/465.0)
-		var span = w/parts
-		for j in parts:
-			var crop = minf(1460,span*3.1)
-			for row in ceili((h-80)/88.0):
-				var tint = Color.WHITE.lerp(Color("23334a"),minf(0.9,0.27+row*0.19))
-				draw_texture_rect_region(RUINS,Rect2(j*span,80+row*88,span,89),Rect2(43,171,crop,166),tint)
-			draw_texture_rect_region(RUINS,Rect2(j*span,-18,span,112),Rect2(35,0,crop,346))
-	elif h<90:
-		draw_texture_rect_region(preload("painted/ridge.png"),Rect2(-7,-16,w+14,h+24),Rect2(9,482,412,249))
-	elif h<800:
-		draw_texture_rect_region(PILLAR,Rect2(-2,-2,w+4,h+5),Rect2(141,101,546,minf(1726,546*h/w)))
-	else:
-		var depth = clampf(w*0.41,107,225)
-		# Overlap the cap and the recessed stone foundation.
-		var count = ceili(w/205)
-		for j in count:
-			var width = w/count
-			var start = depth*0.24
-			var color = Color("77798b")
-			for row in ceili((h-start)/510.0):
-				var top = start+row*510
-				var height = minf(512,h-top)
-				var sample_h = 1380*height/512
-				var sample_y = 280+(j%3)*137
-				if row%2: sample_y += 1380-sample_h
-				draw_texture_rect_region(PILLAR,Rect2(width*j-2,top,width+4,-height if row%2 else height),Rect2(145,sample_y,535,sample_h),color)
-		draw_polygon([Vector2(0,depth*0.25),Vector2(w,depth*0.25),Vector2(w,h),Vector2(0,h)],[Color("06162d00"),Color("06162d00"),Color("06162dbb"),Color("06162dbb")])
-		draw_texture_rect_region(ROCK,Rect2(-5,-depth*0.126,w+10,depth*1.13),Rect2(30,155,1864,513))
-	if w>=220:
-		var clump = 54 + variant%27
-		var place = 7 if variant%2 else w-clump-7
-		draw_texture_rect_region(HILLS,Rect2(place,6-clump*0.7,clump,clump*0.74),Rect2(10,697,598,502))
-	for i in int(w/145):
-		var x = 20+fposmod((i+1)*337+variant*83,w-40)
-		var d = 32+(i*31+variant)%30
-		draw_texture_rect(GRASS if (i+variant)%3 else FLOWERS,Rect2(x-d/2,-d*0.68,d,d*0.74),false)
+	if kind=="ceiling": draw_set_transform(Vector2(0,height),0,Vector2(1,-1))
+	var lip = clampf(width*1.08,125,298)
+	var edge = 0.045 if snow else 0.10
+	if kind=="fragile":
+		lip = height*1.23
+		edge = 0.18
+	var y = lip*(1-edge)
+	var shade = Color("7c7b8b") if kind=="pit" else Color.WHITE
+	var inset = minf(6,width*0.03)
+	# A dark core joins the painted edge strips at steep elevation changes.
+	draw_rect(Rect2(4,lip*0.32,width-8,800),Color("0c1530"))
+	var h = clampf(width*1.7,218,360)
+	var tile = Rect2(-inset,y-lip*0.32,width+inset*2,h)
+	var tint = shade*Color("aab3c1")
+	var index = 0
+	while tile.position.y<760:
+		var next = tint*Color("a9acc5")
+		var points = [tile.position,Vector2(tile.end.x,tile.position.y),tile.end,Vector2(tile.position.x,tile.end.y)]
+		var uv = PackedVector2Array()
+		for q in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+			if index%2: q.y = 1-q.y
+			uv.append((BASE.position+BASE.size*q)/RIDGE.get_size())
+		draw_polygon(points,[tint,tint,next,next],uv,RIDGE)
+		tile.position.y += h
+		index += 1
+		tint = next
+	var rect = Rect2(-inset,-lip*edge,width+2*inset,lip)
+	var tex = ART if kind=="fragile" else RIDGE
+	var src = CRACK if kind=="fragile" else UPPER if snow else LOWER
+	# Blend across the join so each column reads as one continuous cliff.
+	var split = 0.79 if kind=="fragile" else 0.68
+	for i in 2:
+		var a = 0.0 if i==0 else split
+		var b = split if i==0 else 1.0
+		var points = PackedVector2Array()
+		var uv = PackedVector2Array()
+		for q in [Vector2(0,a),Vector2(1,a),Vector2(1,b),Vector2(0,b)]:
+			points.append(rect.position+rect.size*q)
+			uv.append((src.position+src.size*q)/tex.get_size())
+		var end = shade if i==0 else Color(shade,0)
+		draw_polygon(points,[shade,shade,end,end],uv,tex)

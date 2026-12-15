@@ -107,7 +107,7 @@ func draw(ui,story):
 	var appear = 1.0 if reduced else 1.0-pow(1.0-clampf(speaker_time/0.32,0,1),3)
 	var reveal = 1.0 if reduced else smoothstep(0.0,0.17,line_time)
 	var middle = 521 if index>=0 else 640
-	var name_y = 519 if story.choosing() else 535
+	var name_y = 535
 	var offset = roundf((1-reveal)*8)
 	if index>=0:
 		var portrait = story.EXPRESSIONS if line in story.ALTERNATE.get(story.scene,[]) else story.PORTRAITS
@@ -128,18 +128,10 @@ func draw(ui,story):
 	var baseline = name_y+55+offset
 	ui.txt(row[1],middle-width/2,baseline+2,width,size,Color("03111d",reveal*0.8))
 	ui.txt(row[1],middle-width/2,baseline,width,size,Color(LIGHT,reveal))
-	if story.choosing():
-		for i in 2:
-			var rect = story.REPLIES[i]
-			var on = i==story.choice
-			ui.plate(rect,Color("ebc182") if on else Color("102b3c"),GOLD if on else Color("548487"))
-			ui.txt(["با کمک هم","من هم پرواز کردم"][i],rect.position.x,661,318,21,Color("102334") if on else LIGHT,true)
-		ui.txt("انتخاب با جهت‌ها  •  تأیید با "+("Y" if ui.g.pad else "E"),205,610,600,16,MUTED)
-	else:
-		if line>0: ui.txt("قبلی    ←",BACK.position.x,672,BACK.size.x,17,MUTED)
-		ui.txt("ادامه    "+("A" if ui.g.pad else "E"),CONTINUE.position.x,672,CONTINUE.size.x,19,LIGHT,true)
-		var total = story.LINES[story.scene].size()
-		for j in total:
-			var at = Vector2(521+(j-(total-1)*0.5)*15,665)
-			if j==line: ui.gem(at,5,GOLD)
-			else: ui.draw_circle(at,2.2,GOLD if j<line else Color("647780"))
+	if line>0: ui.txt("قبلی    ←",BACK.position.x,672,BACK.size.x,17,MUTED)
+	ui.txt("ادامه    "+("A" if ui.g.pad else "E"),CONTINUE.position.x,672,CONTINUE.size.x,19,LIGHT,true)
+	var total = story.LINES[story.scene].size()
+	for j in total:
+		var at = Vector2(521+(j-(total-1)*0.5)*15,665)
+		if j==line: ui.gem(at,5,GOLD)
+		else: ui.draw_circle(at,2.2,GOLD if j<line else Color("647780"))

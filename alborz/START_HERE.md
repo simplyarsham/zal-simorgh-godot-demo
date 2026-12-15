@@ -1,27 +1,17 @@
-# زال و سیمرغ | راهنمای بازی
+# The climb to the nest
 
-برای اجرای نسخهٔ کامل مأموریت اول، در ویندوز روی `Play First Nest.cmd` دوبار کلیک کن. این فایل یک ذخیرهٔ جدا برای آزمایش باز می‌کند. راه دیگر این است که `project.godot` را در Godot 4.8 باز کنی و F5 را بزنی.
+Use [the quickstart](../README.md) for controls. The on-screen guide and story are in Persian. The playtest uses `user://ascent_trial.cfg`. Starting the project normally uses `user://alborz_ascent.cfg`.
 
-## کنترل‌ها
+## Route
 
-- حرکت: `A / D` یا کلیدهای جهت
-- پرش و پرش دوم: `Space`، `W` یا جهت بالا. برای پرش دوم دوباره Space را بزن.
-- پایین آمدن آرام: وقتی در حال سقوطی، Space را نگه دار.
-- دش در هشت جهت: `Shift` یا `X` همراه یک جهت
-- گرفتن دیوار: نزدیک دیوار `L` و جهت بالا را نگه دار. از دیوار که پریدی، پرش دوم هنوز باقی است.
-- باد شال، حمله یا زدن زنگ: `J`
-- دفاع و دفع ضربه: `L` را جلوی حمله نگه دار
-- جاخالی: `K`
-- حرف زدن یا دوباره شنیدن ترتیب زنگ‌ها: `E`
-- راهنما: `Q`، دفتر سفر: `Tab`، مکث: `Esc`
-- برگشت به آخرین فانوس یا شروع محلی مسیر مخفی: `R`
+1. Try holding jump, then releasing early. Look for a tulip on the third ledge.
+2. Use the second jump near the apex to gain height.
+3. Dash between the thorns. Land to recharge before climbing to the second tulip.
+4. Jump twice toward the tall rock, grab its face and climb. Grip is limited. The color of Zal's pose warms as he tires. Drop under the overhang.
+5. Move quickly across cracked stone. For the upper tulip, jump twice from the first cracked rock, dash up and steer toward the vine ledge.
+6. Step onto the golden spring. Dash through the turquoise feather and use the fresh dash to pass below the low roof.
+7. Ride the moving platform up and jump for the fourth tulip.
+8. Chain dashes between feathers. Save the second jump for the stretch after the first feather.
+9. Leave the falling rock quickly. Take the last tulip, cross over the spiked column and land beside Simorgh.
 
-## مأموریت اول
-
-از آشیانه به سمت راست حرکت کن و روی فانوس‌های سر راه بایست تا روشن شوند. دوربین مسیر امن و سکوهای بالاتر را نشان می‌دهد. برای رسیدن به سکوهای بلند، پرش دوم، دش و گرفتن دیوار را با هم به‌کار ببر. اگر جانت تمام شد، از همان فانوس دوباره شروع می‌کنی.
-
-نزدیک درخت کوچیک، دو تا زنگ را با ترتیب نمایش‌داده‌شده بزن. زنگ سمت چپ دو بار و زنگ سمت راست یک بار. بعد از هر اشتباه، به نشانه‌های بالای سر نگاه کن و با `E` راهنما را دوباره پخش کن. برگ مخفی بالای مسیر افتادنی است. با پرش از دو سکوی چوبی ترک‌خورده به شاخهٔ درخت برس.
-
-چرخ‌های خاردار در بخش پایانی با حرکت‌شان زمان دش را نشان می‌دهند. از روی آن‌ها بپر یا با دش رد شو. در مبارزه، حملهٔ بز کوهی را ببین و بعد از جاخالی یا دفاع، وقتی زانو زد، با `J` گره‌های خار را باز کن.
-
-برای کنترل دسته، راهنمای درون بازی را از منو باز کن. همهٔ گفتگوها به فارسی‌اند.
+A room restarts in under half a second on a hit. Tulips stay collected across retries. The settings menu includes reduced motion and automatic hints.

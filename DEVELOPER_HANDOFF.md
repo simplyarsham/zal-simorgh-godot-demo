@@ -4,12 +4,12 @@
 
 The canonical project is the public GitHub repository [simplyarsham/zal-simorgh-godot-demo](https://github.com/simplyarsham/zal-simorgh-godot-demo). Anyone can clone and run it. A GitHub account with write permission is needed to push directly to this repository. Other contributors can fork it and open pull requests.
 
-The playable First Nest delivery is on `docs/art-direction-jam-plan`, the head branch of [PR 1](https://github.com/simplyarsham/zal-simorgh-godot-demo/pull/1). To try this exact build, clone that branch. After the pull request is merged, use `main` as the team starting point.
+This checkout contains the single-level ascent playtest. Check the revision before sharing a build.
 
 ## Set up on a new computer
 
 1. Install Git and Godot 4.8.
-2. Clone the playable branch with `git clone --branch docs/art-direction-jam-plan https://github.com/simplyarsham/zal-simorgh-godot-demo.git`.
+2. Check out the revision containing the ascent playtest.
 3. Open `alborz/project.godot` in Godot and allow the editor to import resources.
 4. Run the existing project with **F5**. On Windows, `Play First Nest.cmd` opens a separate first mission playtest save.
 
@@ -17,9 +17,7 @@ The `.godot/` editor cache is generated locally and is not required in Git. For 
 
 ## Project status
 
-This branch includes the playable first mission, The Quiet Canopy, its Godot project and painted runtime assets, Farsi story and UI, player movement and combat, creatures, environmental puzzles, original music and sound effects, and source prompts and generators. The player movement emphasizes precise jumps, double jumps, dashes, wall climbs, responsive retries, and clearly signposted optional routes.
-
-The nine mission story remains a prototype planned around three reusable art packs. Only the first mission is playable in this build. The second and third packs remain design documents. The files under `alborz/pack1/tests/` are deterministic input replays and focused system checks, not a substitute for a human first playthrough. Review the character asset provenance, third party attributions, and licenses before a public release build.
+The current playtest is one continuous climb with nine checkpoint rooms, five optional tulips, Persian dialogue and no combat. See [the route notes](alborz/START_HERE.md). Earlier multi-mission designs and encounter plans are historical reference. The files under `alborz/pack1/tests/` are deterministic input replays and focused system checks, not a substitute for a human first playthrough. Review the character asset provenance, third party attributions, and licenses before a public release build.
 
 ## Where to continue
 

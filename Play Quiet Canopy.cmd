@@ -23,9 +23,7 @@ if not exist "%PROJECT_DIR%\project.godot" (
     exit /b 1
 )
 
-if /i "%~1"=="forest" (
-    start "" "%GODOT_EXE%" --path "%PROJECT_DIR%" -- --forest-test
-) else if /i "%~1"=="nest" (
+if /i "%~1"=="nest" (
     start "" "%GODOT_EXE%" --path "%PROJECT_DIR%" -- --nest-test
 ) else if /i "%~1"=="ridge" (
     start "" "%GODOT_EXE%" --path "%PROJECT_DIR%" -- --ridge-test
