@@ -1,0 +1,372 @@
+{
+	"actors": {
+		"sepidak": {
+			"cues": [
+				{
+					"columns": 8,
+					"duration": 4.4,
+					"file": "sepidak/idle.png",
+					"frames": 66,
+					"looped": true,
+					"name": "idle",
+					"origin": "Nest cue",
+					"rows": 9
+				},
+				{
+					"columns": 8,
+					"duration": 1.13,
+					"file": "sepidak/walk.png",
+					"frames": 17,
+					"looped": true,
+					"name": "walk",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 0.93,
+					"file": "sepidak/hop.png",
+					"frames": 14,
+					"looped": false,
+					"name": "hop",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 0.8,
+					"file": "sepidak/flap.png",
+					"frames": 12,
+					"looped": true,
+					"name": "flap",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 1.0,
+					"file": "sepidak/short_flight.png",
+					"frames": 15,
+					"looped": true,
+					"name": "short_flight",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 0.87,
+					"file": "sepidak/land.png",
+					"frames": 13,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 1.93,
+					"file": "sepidak/speak.png",
+					"frames": 29,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"rows": 4
+				},
+				{
+					"columns": 8,
+					"duration": 1.47,
+					"file": "sepidak/playful.png",
+					"frames": 22,
+					"looped": false,
+					"name": "playful",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 1.73,
+					"file": "sepidak/curious.png",
+					"frames": 26,
+					"looped": false,
+					"name": "curious",
+					"origin": "Nest cue",
+					"rows": 4
+				}
+			]
+		},
+		"simorgh": {
+			"cues": [
+				{
+					"columns": 8,
+					"duration": 6.4,
+					"file": "simorgh/breathing.png",
+					"frames": 96,
+					"looped": true,
+					"name": "breathing",
+					"origin": "Nest cue",
+					"rows": 12
+				},
+				{
+					"columns": 8,
+					"duration": 1.47,
+					"file": "simorgh/look.png",
+					"frames": 22,
+					"looped": false,
+					"name": "look",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 1.67,
+					"file": "simorgh/wing_display.png",
+					"frames": 25,
+					"looped": false,
+					"name": "wing_display",
+					"origin": "Nest cue",
+					"rows": 4
+				},
+				{
+					"columns": 8,
+					"duration": 0.93,
+					"file": "simorgh/takeoff.png",
+					"frames": 14,
+					"looped": false,
+					"name": "takeoff",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 1.07,
+					"file": "simorgh/flight.png",
+					"frames": 16,
+					"looped": true,
+					"name": "flight",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 1.0,
+					"file": "simorgh/land.png",
+					"frames": 15,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 3.6,
+					"file": "simorgh/speak.png",
+					"frames": 54,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"rows": 7
+				},
+				{
+					"columns": 8,
+					"duration": 4.4,
+					"file": "simorgh/listen.png",
+					"frames": 66,
+					"looped": true,
+					"name": "listen",
+					"origin": "Nest cue",
+					"rows": 9
+				},
+				{
+					"columns": 8,
+					"duration": 2.27,
+					"file": "simorgh/affection.png",
+					"frames": 34,
+					"looped": false,
+					"name": "affection",
+					"origin": "Nest cue",
+					"rows": 5
+				},
+				{
+					"columns": 8,
+					"duration": 7.4,
+					"file": "simorgh/idle.png",
+					"frames": 111,
+					"looped": true,
+					"name": "idle",
+					"origin": "Inherited",
+					"rows": 14
+				},
+				{
+					"columns": 8,
+					"duration": 4.8,
+					"file": "simorgh/greeting.png",
+					"frames": 72,
+					"looped": true,
+					"name": "greeting",
+					"origin": "Inherited",
+					"rows": 9
+				}
+			]
+		},
+		"zal": {
+			"cues": [
+				{
+					"columns": 8,
+					"duration": 6.0,
+					"file": "zal/breathing.png",
+					"frames": 90,
+					"looped": true,
+					"name": "breathing",
+					"origin": "Nest cue",
+					"rows": 12
+				},
+				{
+					"columns": 8,
+					"duration": 1.53,
+					"file": "zal/walk.png",
+					"frames": 23,
+					"looped": true,
+					"name": "walk",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 0.87,
+					"file": "zal/run.png",
+					"frames": 13,
+					"looped": true,
+					"name": "run",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 0.53,
+					"file": "zal/jump_anticipation.png",
+					"frames": 8,
+					"looped": false,
+					"name": "jump_anticipation",
+					"origin": "Nest cue",
+					"rows": 1
+				},
+				{
+					"columns": 8,
+					"duration": 0.73,
+					"file": "zal/jump_ascent.png",
+					"frames": 11,
+					"looped": false,
+					"name": "jump_ascent",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 0.93,
+					"file": "zal/fall.png",
+					"frames": 14,
+					"looped": true,
+					"name": "fall",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 0.67,
+					"file": "zal/land.png",
+					"frames": 10,
+					"looped": false,
+					"name": "land",
+					"origin": "Nest cue",
+					"rows": 2
+				},
+				{
+					"columns": 8,
+					"duration": 1.2,
+					"file": "zal/interact.png",
+					"frames": 18,
+					"looped": false,
+					"name": "interact",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 2.73,
+					"file": "zal/speak.png",
+					"frames": 41,
+					"looped": true,
+					"name": "speak",
+					"origin": "Nest cue",
+					"rows": 6
+				},
+				{
+					"columns": 8,
+					"duration": 4.8,
+					"file": "zal/listen.png",
+					"frames": 72,
+					"looped": true,
+					"name": "listen",
+					"origin": "Nest cue",
+					"rows": 9
+				},
+				{
+					"columns": 8,
+					"duration": 1.4,
+					"file": "zal/happy.png",
+					"frames": 21,
+					"looped": false,
+					"name": "happy",
+					"origin": "Nest cue",
+					"rows": 3
+				},
+				{
+					"columns": 8,
+					"duration": 1.67,
+					"file": "zal/curious.png",
+					"frames": 25,
+					"looped": false,
+					"name": "curious",
+					"origin": "Nest cue",
+					"rows": 4
+				},
+				{
+					"columns": 8,
+					"duration": 3.0,
+					"file": "zal/concerned.png",
+					"frames": 45,
+					"looped": true,
+					"name": "concerned",
+					"origin": "Nest cue",
+					"rows": 6
+				},
+				{
+					"columns": 8,
+					"duration": 6.33,
+					"file": "zal/idle.png",
+					"frames": 95,
+					"looped": true,
+					"name": "idle",
+					"origin": "Inherited",
+					"rows": 12
+				},
+				{
+					"columns": 8,
+					"duration": 1.6,
+					"file": "zal/jump.png",
+					"frames": 24,
+					"looped": true,
+					"name": "jump",
+					"origin": "Inherited",
+					"rows": 3
+				}
+			]
+		}
+	},
+	"cell": {
+		"height": 360,
+		"width": 480
+	},
+	"columns": 8,
+	"fps": 15
+}

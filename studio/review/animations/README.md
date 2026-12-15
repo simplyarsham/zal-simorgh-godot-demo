@@ -8,6 +8,10 @@ Open [index.html](index.html) in a browser. The gallery works offline and contai
 
 Select any cue from the list, use the timeline to scrub, or select **Play all** to play the complete sequence. Looping clips repeat at their authored duration. One-shot clips include a short hold on their final pose. The gallery enlarges each character to a comparable review height; it does not simulate level travel.
 
+## Render archives
+
+`frames_final/` contains the 35 current cue renders used by the gallery. The sibling `frames/`, `frames_v2/` and `frames_v3/` folders preserve earlier review passes and provenance. Do not treat those earlier passes as the current animation set. Gameplay-scale character screenshots, source logs and the short Godot recording are in `../characters/`.
+
 ## Rebuild
 
 From the `phase_1b` directory, run the renderer with Godot 4.8:
